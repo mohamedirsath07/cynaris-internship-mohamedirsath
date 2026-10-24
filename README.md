@@ -26,6 +26,10 @@ This project was set up locally to satisfy the Week 1 Foundation task.
    http://127.0.0.1:5000
    ```
 
+## Screenshot
+
+![Week 1 Foundation app running](./assets/week1-foundation.png)
+
 ## Notes
 
 This is a minimal Flask app created as a local deliverable for the first day of the foundation task. The app renders a simple homepage confirming the environment and project are working.
