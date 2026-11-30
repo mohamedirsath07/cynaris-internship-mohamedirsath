@@ -42,6 +42,7 @@ data/                      Committed input dataset used by the analysis
 docs/                      Loaded-data screenshot and generated analysis chart
 notebooks/                 Executed Week 2 exploration, feature, and scaling notebooks
 preprocessing/             Reusable missing-value, feature, and model-preparation code
+models/                    Fitted training-only preprocessing artifact
 ```
 
 Key Python files:
@@ -132,6 +133,12 @@ The source dataset has **zero missing values**, so the committed `data/cleaned_d
 ## Week 2 Day 3: Feature engineering
 
 The executed [feature engineering notebook](./notebooks/feature_engineering.ipynb) adds calendar year/month/day-of-week/day-of-year, a weekend indicator, a temperature × humidity interaction, and cool/mild/warm/hot temperature bands. The calendar fields express recurring timing patterns, while the interaction and bins test plausible non-linear weather relationships. All 731 rows remain, and the engineered table has 23 columns with zero missing values. EDA is rerun in the notebook; descriptive correlations alone do not establish predictive value.
+
+## Week 2 Day 4: Scaling
+
+The executed [scaling notebook](./notebooks/scaling.ipynb) sorts by date, reserves the latest 20% (147 records) as holdout, and fits `StandardScaler` plus `OneHotEncoder` on the earliest 584 training rows only. It compares the temperature distribution before and after scaling and saves the fitted preprocessing transformer to `models/scaler.pkl` for reuse. Fitting only on training dates prevents holdout-distribution leakage; scaling is useful for gradient/distance-based models, though tree models typically do not require it.
+
+![Training temperature before and after scaling](./docs/week2_scaling_comparison.png)
 
 ## Day 1 screenshot
 
