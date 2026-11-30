@@ -129,6 +129,10 @@ The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) s
 
 The source dataset has **zero missing values**, so the committed `data/cleaned_dataset.csv` keeps all 731 rows and 16 original columns unchanged. `preprocessing/cleaning.py` applies median imputation to numeric columns, mode imputation (or `Unknown` if no mode exists) to categorical columns, drops columns with more than 40% missing values, and asserts that no missing values remain. Its strategy is also tested with synthetic missing values so the no-missing source case does not bypass coverage of the imputation rules.
 
+## Week 2 Day 3: Feature engineering
+
+The executed [feature engineering notebook](./notebooks/feature_engineering.ipynb) adds calendar year/month/day-of-week/day-of-year, a weekend indicator, a temperature × humidity interaction, and cool/mild/warm/hot temperature bands. The calendar fields express recurring timing patterns, while the interaction and bins test plausible non-linear weather relationships. All 731 rows remain, and the engineered table has 23 columns with zero missing values. EDA is rerun in the notebook; descriptive correlations alone do not establish predictive value.
+
 ## Day 1 screenshot
 
 ![Week 1 Foundation app running](./assets/week1-foundation.png)
