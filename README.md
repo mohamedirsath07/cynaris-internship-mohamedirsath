@@ -26,9 +26,13 @@ This project analyzes daily bike-share demand with a small, local researcher →
    http://127.0.0.1:5000
    ```
 
-6. Run the data analysis after the sample CSV is available:
+6. Run the data analysis:
    ```bash
    python run_analysis.py
+   ```
+7. Run the Week 2 preprocessing pipeline:
+   ```bash
+   python preprocessing/pipeline.py
    ```
 
 ## Day 2: Codebase structure
@@ -139,6 +143,12 @@ The executed [feature engineering notebook](./notebooks/feature_engineering.ipyn
 The executed [scaling notebook](./notebooks/scaling.ipynb) sorts by date, reserves the latest 20% (147 records) as holdout, and fits `StandardScaler` plus `OneHotEncoder` on the earliest 584 training rows only. It compares the temperature distribution before and after scaling and saves the fitted preprocessing transformer to `models/scaler.pkl` for reuse. Fitting only on training dates prevents holdout-distribution leakage; scaling is useful for gradient/distance-based models, though tree models typically do not require it.
 
 ![Training temperature before and after scaling](./docs/week2_scaling_comparison.png)
+
+## Week 2 Day 5: End-to-end preprocessing pipeline
+
+Run `python preprocessing/pipeline.py` to load `data/cleaned_dataset.csv`, recheck missing values, derive calendar and weather features, exclude `instant`/`casual`/`registered`/`cnt` from predictor inputs, and split chronologically (80% earliest dates for training, latest 20% for holdout). The callable `preprocess(df)` returns transformed `X` and target `y`; passing a fitted transformer reuses training-only preprocessing on later data. The command reports **584 training and 147 holdout rows** and saves the fitted preprocessing transformer to `models/scaler.pkl`. It completes without errors.
+
+The saved artifact contains a `ColumnTransformer` with `StandardScaler` for numeric fields and one-hot encoding for categorical fields. No predictive estimator is trained by this preprocessing task; the output is ready to feed into a later modeling step.
 
 ## Day 1 screenshot
 
