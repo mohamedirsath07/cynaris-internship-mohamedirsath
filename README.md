@@ -125,6 +125,10 @@ The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) s
 
 ![Daily rental count distribution](./docs/week2_target_distribution.png)
 
+## Week 2 Day 2: Missing-data handling
+
+The source dataset has **zero missing values**, so the committed `data/cleaned_dataset.csv` keeps all 731 rows and 16 original columns unchanged. `preprocessing/cleaning.py` applies median imputation to numeric columns, mode imputation (or `Unknown` if no mode exists) to categorical columns, drops columns with more than 40% missing values, and asserts that no missing values remain. Its strategy is also tested with synthetic missing values so the no-missing source case does not bypass coverage of the imputation rules.
+
 ## Day 1 screenshot
 
 ![Week 1 Foundation app running](./assets/week1-foundation.png)
