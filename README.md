@@ -76,6 +76,14 @@ The project loads the daily `day.csv` from the [UCI Bike Sharing dataset](https:
 
 ![Browser preview showing the loaded dataset](./docs/day4_dataset_preview.png)
 
+## Day 5: First output
+
+This project summarizes daily bike-share demand with a reproducible three-stage researcher, writer, and reviewer workflow. It analyzes the public UCI Bike Sharing daily dataset (731 records from 2011–2012) using season and normalized temperature as descriptive features. The reviewed report is printed to stdout, and the Seaborn/Matplotlib chart is saved to `docs/week1_output.png`.
+
+Review notes: the run found the highest average demand in summer and a positive temperature-demand correlation of 0.63. These are descriptive associations, not causal findings.
+
+![Bike rental demand analysis](./docs/week1_output.png)
+
 ## Day 1 screenshot
 
 ![Week 1 Foundation app running](./assets/week1-foundation.png)
