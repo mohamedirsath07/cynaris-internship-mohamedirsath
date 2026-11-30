@@ -3,3 +3,5 @@ logistic_regression_baseline,accuracy,0.8843537414965986,2026-12-01
 logistic_regression_baseline,f1,0.9306122448979591,2026-12-01
 random_forest_classifier,accuracy,0.7687074829931972,2026-12-01
 random_forest_classifier,f1,0.8454545454545455,2026-12-01
+decision_tree_depth_5,accuracy,0.7210884353741497,2026-12-01
+decision_tree_depth_5,f1,0.8075117370892019,2026-12-01
