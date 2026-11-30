@@ -154,6 +154,10 @@ The saved artifact contains a `ColumnTransformer` with `StandardScaler` for nume
 
 Run `python models/train_baseline.py` to prepare a chronological 80/20 split using the shared Week 2 preprocessing. Because the Week 3 comparison tasks include classifiers, the target is **high demand** (`cnt` at or above the training-period median of 4,200 rentals/day); the threshold is derived from training rows only. A `LogisticRegression` baseline reaches **0.884 accuracy** and **0.931 F1** on the latest 147 holdout days. Holdout records are saved to `models/linear_predictions.csv`, and both metrics are appended to `models/results.csv`. No holdout records or target-component fields are used as predictors.
 
+## Week 3 Day 2: Tree-based scoring
+
+Run `python models/train_random_forest.py` to train a `RandomForestClassifier` on the same features, train-only 4,200-rental threshold, and chronological holdout. The forest scores **0.769 accuracy** and **0.845 F1**, below the logistic baseline on this time-based split, so it is recorded as a comparison rather than described as an improvement. Its 147 holdout scores are stored in `data/scored_records.csv`; metrics are appended to `models/results.csv`. The script reports its top five transformed-feature importances and saves the fitted estimator in `models/random_forest_classifier.pkl`.
+
 ## Day 1 screenshot
 
 ![Week 1 Foundation app running](./assets/week1-foundation.png)

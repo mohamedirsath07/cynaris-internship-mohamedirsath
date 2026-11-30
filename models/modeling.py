@@ -100,26 +100,58 @@ def append_metrics(
     metrics: dict[str, float],
     results_path: Path | None = None,
 ) -> None:
-    """Append model metrics with a consistent name, value, and run date."""
+    """Append or refresh model metrics for this model and run date."""
     output_path = results_path or PROJECT_ROOT / "models" / "results.csv"
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    run_date = date.today().isoformat()
     rows = pd.DataFrame(
         [
             {
                 "model_name": model_name,
                 "metric_name": metric_name,
                 "score": score,
-                "date": date.today().isoformat(),
+                "date": run_date,
             }
             for metric_name, score in metrics.items()
         ],
         columns=RESULT_COLUMNS,
     )
-    rows.to_csv(
-        output_path,
-        mode="a",
-        header=not output_path.exists(),
-        index=False,
+    existing = (
+        pd.read_csv(output_path)
+        if output_path.exists()
+        else pd.DataFrame(columns=RESULT_COLUMNS)
+    )
+    existing = existing.loc[
+        ~(
+            (existing["model_name"] == model_name)
+            & (existing["date"] == run_date)
+        )
+    ]
+    pd.concat([existing, rows], ignore_index=True).to_csv(
+        output_path, index=False
+    )
+
+
+def append_prediction_records(
+    records: pd.DataFrame,
+    model_name: str,
+    records_path: Path,
+) -> None:
+    """Append scored rows while refreshing duplicates for the same model/date."""
+    records_path.parent.mkdir(parents=True, exist_ok=True)
+    existing = (
+        pd.read_csv(records_path)
+        if records_path.exists()
+        else pd.DataFrame(columns=records.columns)
+    )
+    existing = existing.loc[
+        ~(
+            (existing["model_name"] == model_name)
+            & (existing["date"].isin(records["date"]))
+        )
+    ]
+    pd.concat([existing, records], ignore_index=True).to_csv(
+        records_path, index=False
     )
 
 
