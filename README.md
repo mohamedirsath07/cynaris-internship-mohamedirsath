@@ -162,6 +162,10 @@ Run `python models/train_random_forest.py` to train a `RandomForestClassifier` o
 
 Run `python models/train_decision_tree.py` to fit a `DecisionTreeClassifier(max_depth=5)` on the same train-only threshold and chronological holdout. The tree achieves **0.721 accuracy** and **0.808 F1**, and its comparable metrics are appended to `models/results.csv`. Human-readable rules are saved in `models/decision_tree_rules.txt`; a top-feature importance plot is saved in `models/feature_importances.png`.
 
+## Week 3 Day 4: Selected model
+
+Run `python models/train_best_model.py` to select the highest-F1 model from `models/results.csv` and refit its implementation on all 731 available labeled days. Logistic Regression is selected with a chronological holdout F1 of **0.931** (accuracy **0.884**); that score is from model selection before refitting, not from the final all-data artifact. The final estimator and fitted preprocessing transformer are saved together as `models/best_model.pkl`. The accompanying [model card](./models/model_card.md) documents data, metrics, intended use, and limitations; the mentor review gate remains for review.
+
 ## Day 1 screenshot
 
 ![Week 1 Foundation app running](./assets/week1-foundation.png)
