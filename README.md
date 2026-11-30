@@ -76,6 +76,39 @@ The project loads the daily `day.csv` from the [UCI Bike Sharing dataset](https:
 
 ![Browser preview showing the loaded dataset](./docs/day4_dataset_preview.png)
 
+## Week 1 milestone: Research and architecture design
+
+### Literature review
+
+1. **Kim, Park, Shin, and Oh (2022), “Prediction of Bike Share Demand by Machine Learning: Role of Vehicle Accident as the New Feature.”** The authors compare Random Forest, XGBoost, and LightGBM and report that adding local traffic-accident counts improves their RMSLE results. This supports testing tree ensembles and considering external signals, but the committed daily dataset does not contain accident counts, so this project will not claim to reproduce that feature or result. [Article and abstract](https://www.igi-global.com/article/prediction-of-bike-share-demand-by-machine-learning/288513) · [DOI](https://doi.org/10.4018/IJBAN.288513)
+2. **Cortez-Ordoñez, Vázquez, and Sanchez-Espigares (2023), “Scalability evaluation of forecasting methods applied to bicycle sharing systems.”** Across systems of different sizes, the study reports that model performance depends on system scale; Random Forest is strongest for the Barcelona system, while Prophet performs better for the small and large systems. This argues for a simple benchmark and time-aware evaluation rather than assuming one model generalizes to every sharing system. [Open article record](https://pubmed.ncbi.nlm.nih.gov/37810852/) · [DOI](https://doi.org/10.1016/j.heliyon.2023.e20129)
+3. **Wang (2026), “A Comparative Study of Machine Learning Models for Bike Sharing Demand Prediction: A Feature-Centric Approach.”** The study compares Linear Regression, Decision Tree, and Random Forest on hourly time and weather features, reporting the Random Forest as best among those models using RMSE, MAE, and R². Its hourly Kaggle data and reported metrics differ from this project's daily UCI data, so its score is not treated as an expected result here. [Article and abstract](https://drpress.org/ojs/index.php/fcis/article/view/35806) · [DOI](https://doi.org/10.54097/j0anz382)
+
+**Design takeaway:** begin with an interpretable linear baseline and a Random Forest candidate, use only features available in the daily dataset, and compare them on chronological holdouts. The UCI description identifies `cnt` as total rentals and `casual`/`registered` as component counts; therefore those component columns must be excluded from predictors to prevent target leakage. [UCI dataset description](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset)
+
+### Proposed supervised-model architecture
+
+```text
+data/sample_dataset.csv
+  -> validate schema and parse dteday
+  -> derive calendar features; exclude instant, casual, registered, and cnt from X
+  -> chronological train/validation/test split
+  -> preprocessing: one-hot encode categorical fields; pass numeric weather fields through
+  -> baseline: training-set median predictor
+  -> candidate: RandomForestRegressor
+  -> evaluate on the untouched latest-date test set; report metrics and residual checks
+```
+
+- **Task:** daily count regression; target `cnt` (non-negative integer rental count).
+- **Candidate inputs:** season, year, month, weekday, holiday, working-day and weather categories; normalized temperature, feels-like temperature, humidity, and wind speed; calendar features derived from `dteday`.
+- **Preprocessing:** keep date order; one-hot encode categorical features with unknown-category handling; pass numeric features to the tree model without scaling. Fit all preprocessing on training data only.
+- **Models:** compare a training-median `DummyRegressor` baseline with a `RandomForestRegressor`. Select/tune settings only within the training period using forward-chaining `TimeSeriesSplit`; do not shuffle rows.
+- **Leakage exclusions:** drop the row index `instant`, the target `cnt` from inputs, and `casual` and `registered` because they sum to the target.
+
+### Evaluation plan
+
+Reserve the latest 20% of dates as a final chronological test set; use earlier dates for training and forward-chaining validation. Report **MAE** (average absolute rental-count error), **RMSE** (penalizes larger misses), **RMSLE** (relative error for non-negative counts), and **R²** (variance explained). Compare each model against the training-median baseline; select a candidate by lower validation MAE, then report all metrics on the untouched test period. No predictive-model test scores are claimed yet: the existing Day 5 result is descriptive analysis, not a trained forecasting model.
+
 ## Day 5: First output
 
 This project summarizes daily bike-share demand with a reproducible three-stage researcher, writer, and reviewer workflow. It analyzes the public UCI Bike Sharing daily dataset (731 records from 2011–2012) using season and normalized temperature as descriptive features. The reviewed report is printed to stdout, and the Seaborn/Matplotlib chart is saved to `docs/week1_output.png`.
