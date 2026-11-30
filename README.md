@@ -166,6 +166,10 @@ Run `python models/train_decision_tree.py` to fit a `DecisionTreeClassifier(max_
 
 Run `python models/train_best_model.py` to select the highest-F1 model from `models/results.csv` and refit its implementation on all 731 available labeled days. Logistic Regression is selected with a chronological holdout F1 of **0.931** (accuracy **0.884**); that score is from model selection before refitting, not from the final all-data artifact. The final estimator and fitted preprocessing transformer are saved together as `models/best_model.pkl`. The accompanying [model card](./models/model_card.md) documents data, metrics, intended use, and limitations; the mentor review gate remains for review.
 
+## Week 3 Day 5: Enhancement proposal
+
+The [tool-use enhancement plan](./docs/week3_enhancement_plan.md) proposes adding a local, validated demand-prediction tool to the researcher/writer/reviewer hand-off. Its measurable success criteria are targets, not achieved results. This proposal is not implemented: **mentor approval is pending, and Week 4 work must wait for that approval.**
+
 ## Day 1 screenshot
 
 ![Week 1 Foundation app running](./assets/week1-foundation.png)
