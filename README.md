@@ -50,6 +50,22 @@ Key Python files:
 
 Configuration: no `.env`, `config.py`, or `settings.py` is used. The analysis input and output paths are configurable with `--data` and `--output`; their defaults are set in `run_analysis.py`. The Flask host and port are set in `app.py`.
 
+## Day 3: Data flow and role hand-offs
+
+```text
+CSV -> pandas loader -> dataset -> researcher -> writer -> reviewer -> stdout report
+                           \-> Matplotlib/Seaborn -> docs/week1_output.png
+```
+
+- **Input:** UCI daily bike-share records, including date, season, normalized temperature, and rental count.
+- **Processing:** `data_loader.py` reads and previews the CSV; `analysis.py` validates fields and computes demand summaries.
+- **Output:** the reviewed report is printed to stdout; the chart is written to `docs/week1_output.png`.
+- **Researcher:** goal is to gather evidence; task is to calculate average/median demand, strongest-demand season, and temperature-demand correlation.
+- **Writer:** goal is to make the findings useful to operations staff; task is to turn the measurements into a concise summary.
+- **Reviewer:** goal is to keep the result evidence-based; task is to check the draft and add a caveat against interpreting correlation as causation.
+
+The hand-off is sequential: the researcher passes measured findings to the writer, then the writer's draft and the same findings go to the reviewer. These are explicit local Python functions, not autonomous LLM agents; delegation is represented by passing each stage's output to the next without claiming an external model call.
+
 ## Day 1 screenshot
 
 ![Week 1 Foundation app running](./assets/week1-foundation.png)
