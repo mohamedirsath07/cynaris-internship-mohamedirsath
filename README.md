@@ -38,11 +38,13 @@ Folder structure (the local `.venv/` and Git `.git/` metadata are not committed)
 ```text
 ai_ml/                     CSV loading, statistics, charts, and specialist stages
 assets/                    Screenshot from the Day 1 local app setup
+data/                      Committed input dataset used by the analysis
+docs/                      Loaded-data screenshot and generated analysis chart
 ```
 
 Key Python files:
 
-- `app.py` — Flask web-app entry point for the local project homepage.
+- `app.py` — Flask web-app entry point; displays dataset dimensions and a five-row preview.
 - `run_analysis.py` — command-line entry point for loading, analyzing, and reporting on the CSV.
 - `ai_ml/data_loader.py` — reads CSV data and prints dimensions, data types, and a five-row preview.
 - `ai_ml/analysis.py` — validates analysis columns, computes demand statistics, and creates the visualization.
@@ -65,6 +67,14 @@ CSV -> pandas loader -> dataset -> researcher -> writer -> reviewer -> stdout re
 - **Reviewer:** goal is to keep the result evidence-based; task is to check the draft and add a caveat against interpreting correlation as causation.
 
 The hand-off is sequential: the researcher passes measured findings to the writer, then the writer's draft and the same findings go to the reviewer. These are explicit local Python functions, not autonomous LLM agents; delegation is represented by passing each stage's output to the next without claiming an external model call.
+
+## Day 4: Load sample data
+
+Business question: how do season and normalized temperature relate to daily bike rentals, and what descriptive patterns could help a bike-share operations team plan capacity? The researcher quantifies those patterns, the writer summarizes them, and the reviewer checks that the report does not imply causation.
+
+The project loads the daily `day.csv` from the [UCI Bike Sharing dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset), licensed CC BY 4.0. The committed copy is `data/sample_dataset.csv`; pandas reports 731 rows, 16 columns, column data types, and the first five rows.
+
+![Browser preview showing the loaded dataset](./docs/day4_dataset_preview.png)
 
 ## Day 1 screenshot
 
