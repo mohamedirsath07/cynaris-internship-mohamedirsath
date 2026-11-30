@@ -40,6 +40,8 @@ ai_ml/                     CSV loading, statistics, charts, and specialist stage
 assets/                    Screenshot from the Day 1 local app setup
 data/                      Committed input dataset used by the analysis
 docs/                      Loaded-data screenshot and generated analysis chart
+notebooks/                 Executed Week 2 exploration, feature, and scaling notebooks
+preprocessing/             Reusable missing-value, feature, and model-preparation code
 ```
 
 Key Python files:
@@ -116,6 +118,12 @@ This project summarizes daily bike-share demand with a reproducible three-stage 
 Review notes: the run found the highest average demand in summer and a positive temperature-demand correlation of 0.63. These are descriptive associations, not causal findings.
 
 ![Bike rental demand analysis](./docs/week1_output.png)
+
+## Week 2 Day 1: EDA
+
+The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) summarizes `cnt`, plots and saves its distribution, reports the three strongest numeric correlations with the target while excluding target components, and lists columns exceeding 5% missing values. On this dataset, `cnt` ranges from 22 to 8,714 (mean 4,504); there are no columns above the missingness threshold. The histogram shows substantial daily variation, so later model evaluation will use chronological splits rather than assuming a normal target distribution.
+
+![Daily rental count distribution](./docs/week2_target_distribution.png)
 
 ## Day 1 screenshot
 
