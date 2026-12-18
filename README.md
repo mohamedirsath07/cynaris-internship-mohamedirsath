@@ -124,6 +124,10 @@ Review notes: the run found the highest average demand in summer and a positive 
 
 ![Bike rental demand analysis](./docs/week1_output.png)
 
+## Week 1 Day 1: NumPy fundamentals
+
+The executed [NumPy fundamentals notebook](./notebooks/week1_day1_numpy.ipynb) creates 1D, 2D, and 3D arrays; demonstrates broadcasting, vectorized arithmetic, and matrix multiplication; and uses NumPy to calculate statistics from `data/sample_dataset.csv`. On this 731-row dataset, mean daily rentals are 4,504.35, population standard deviation is 1,935.89, and temperature/rentals correlation is 0.6275. The correlation is descriptive, not causal.
+
 ## Week 2 Day 1: EDA
 
 The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) summarizes `cnt`, plots and saves its distribution, reports the three strongest numeric correlations with the target while excluding target components, and lists columns exceeding 5% missing values. On this dataset, `cnt` ranges from 22 to 8,714 (mean 4,504); there are no columns above the missingness threshold. The histogram shows substantial daily variation, so later model evaluation will use chronological splits rather than assuming a normal target distribution.
