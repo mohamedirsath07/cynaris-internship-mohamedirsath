@@ -154,6 +154,10 @@ The executed [scaling notebook](./notebooks/scaling.ipynb) sorts by date, reserv
 
 ![Training temperature before and after scaling](./docs/week2_scaling_comparison.png)
 
+## Week 2 Day 1: Feature engineering and encoding
+
+The executed [feature encoding and scaling notebook](./notebooks/week2_day1_feature_encoding_scaling.ipynb) builds a reproducible synthetic student exam dataset, uses `OneHotEncoder` for nominal inputs, `OrdinalEncoder` for ordered experience levels, and `LabelEncoder` for grade targets. It compares `StandardScaler`, `MinMaxScaler`, and `RobustScaler` on training data with an intentional study-hours outlier; the plot is saved to `docs/week2_day1_scaling_comparison.png`. `SelectKBest` with ANOVA F-scores selects the top five encoded features using the training split only. The output is a small synthetic exercise and feature scores are not real-world or causal findings.
+
 ## Week 2 Day 5: End-to-end preprocessing pipeline
 
 Run `python preprocessing/pipeline.py` to load `data/cleaned_dataset.csv`, recheck missing values, derive calendar and weather features, exclude `instant`/`casual`/`registered`/`cnt` from predictor inputs, and split chronologically (80% earliest dates for training, latest 20% for holdout). The callable `preprocess(df)` returns transformed `X` and target `y`; passing a fitted transformer reuses training-only preprocessing on later data. The command reports **584 training and 147 holdout rows** and saves the fitted preprocessing transformer to `models/scaler.pkl`. It completes without errors.
