@@ -1,0 +1,71 @@
+Decision tree rules for high-demand classification
+Target: cnt >= 4200 rentals/day
+Chronological training rows: 584
+
+|--- atemp <= -0.113
+|   |--- yr_0 <= 0.500
+|   |   |--- temp <= -0.807
+|   |   |   |--- temp_humidity_interaction <= -0.226
+|   |   |   |   |--- hum <= -2.182
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- hum >  -2.182
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- temp_humidity_interaction >  -0.226
+|   |   |   |   |--- class: 1
+|   |   |--- temp >  -0.807
+|   |   |   |--- hum <= -0.128
+|   |   |   |   |--- atemp <= -0.738
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- atemp >  -0.738
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- hum >  -0.128
+|   |   |   |   |--- atemp <= -0.358
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- atemp >  -0.358
+|   |   |   |   |   |--- class: 1
+|   |--- yr_0 >  0.500
+|   |   |--- atemp <= -0.382
+|   |   |   |--- class: 0
+|   |   |--- atemp >  -0.382
+|   |   |   |--- windspeed <= -1.200
+|   |   |   |   |--- temp <= -0.395
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- temp >  -0.395
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- windspeed >  -1.200
+|   |   |   |   |--- temp_humidity_interaction <= -0.460
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- temp_humidity_interaction >  -0.460
+|   |   |   |   |   |--- class: 0
+|--- atemp >  -0.113
+|   |--- hum <= 1.525
+|   |   |--- calendar_year_2012 <= 0.500
+|   |   |   |--- day_of_year <= -0.377
+|   |   |   |   |--- atemp <= 0.657
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- atemp >  0.657
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- day_of_year >  -0.377
+|   |   |   |   |--- temp <= 1.647
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- temp >  1.647
+|   |   |   |   |   |--- class: 0
+|   |   |--- calendar_year_2012 >  0.500
+|   |   |   |--- hum <= 0.867
+|   |   |   |   |--- class: 1
+|   |   |   |--- hum >  0.867
+|   |   |   |   |--- hum <= 0.896
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hum >  0.896
+|   |   |   |   |   |--- class: 1
+|   |--- hum >  1.525
+|   |   |--- atemp <= 0.345
+|   |   |   |--- class: 0
+|   |   |--- atemp >  0.345
+|   |   |   |--- temp <= 0.711
+|   |   |   |   |--- mnth_10 <= 0.500
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- mnth_10 >  0.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- temp >  0.711
+|   |   |   |   |--- class: 0

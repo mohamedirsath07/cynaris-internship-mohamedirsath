@@ -1,0 +1,37 @@
+id,name,name_hi,type,population_2026,population_2026_status,population_2011,male_2011,female_2011,area_km2,density_2011,sex_ratio_2011,child_sex_ratio_2011,literacy_rate_2011,urban_pct_2011,decadal_growth_2001_11,birth_rate_srs2023,death_rate_srs2023,imr_srs2023,tfr_srs2023,region
+andaman-and-nicobar-islands,Andaman and Nicobar Islands,अंडमान और निकोबार द्वीपसमूह,ut,406000,official_projection,380581,202871,177710,8249.0,46,876,968,86.63,37.7,6.86,10.1,6.3,9,,Islands
+andhra-pradesh,Andhra Pradesh,आंध्र प्रदेश,state,53709000,official_projection,49627190,24855347,24771843,161629.0,307,997,944,67.37,29.54,9.2,15.0,6.9,19,1.5,South
+arunachal-pradesh,Arunachal Pradesh,अरुणाचल प्रदेश,state,1604000,official_projection,1383727,713912,669815,83743.0,17,938,972,65.38,22.94,26.03,16.6,5.5,20,,Northeast
+assam,Assam,असम,state,36717000,official_projection,31205576,15939443,15266133,78438.0,398,958,962,72.19,14.1,17.07,19.8,6.2,30,2.0,Northeast
+bihar,Bihar,बिहार,state,132265000,official_projection,104099452,54278157,49821295,94163.0,1106,918,935,61.8,11.29,25.42,25.8,6.1,23,2.8,East
+chandigarh,Chandigarh,चंडीगढ़,ut,1267000,official_projection,1055450,580663,474787,114.0,9258,818,880,86.05,97.25,17.19,11.1,4.0,7,,North
+chhattisgarh,Chhattisgarh,छत्तीसगढ़,state,31211000,official_projection,25545198,12832895,12712303,135192.0,189,991,969,70.28,23.24,22.61,22.3,8.3,37,2.2,Central
+dadra-and-nagar-haveli-and-daman-and-diu,Dadra and Nagar Haveli and Daman and Diu,दादरा और नगर हवेली और दमन और दीव,ut,1541000,official_projection,586956,344061,242895,602.0,975,706,918,80.85,58.51,54.99,15.9,4.8,9,,West
+delhi,Delhi,दिल्ली,ut,22540000,official_projection,16787941,8987326,7800615,1483.0,11320,868,871,86.21,97.5,21.21,12.9,4.5,14,1.2,North
+goa,Goa,गोवा,state,1599000,official_projection,1458545,739140,719405,3702.0,394,973,942,88.7,62.17,8.23,10.8,6.8,6,,West
+gujarat,Gujarat,गुजरात,state,74086000,official_projection,60439692,31491260,28948432,196244.0,308,919,890,78.03,42.6,19.28,17.6,6.4,20,1.8,West
+haryana,Haryana,हरियाणा,state,31299000,official_projection,25351462,13494734,11856728,44212.0,573,879,834,75.55,34.88,19.9,18.7,6.8,26,1.9,North
+himachal-pradesh,Himachal Pradesh,हिमाचल प्रदेश,state,7579000,official_projection,6864602,3481873,3382729,55673.0,123,972,909,82.8,10.03,12.94,14.3,6.7,14,1.6,North
+jammu-and-kashmir,Jammu and Kashmir,जम्मू और कश्मीर,ut,13896000,official_projection,12267013,6483906,5783107,42241.0,290,892,860,67.0,27.48,23.82,14.8,5.6,14,1.5,North
+jharkhand,Jharkhand,झारखंड,state,40958000,official_projection,32988134,16930315,16057819,79716.0,414,948,948,66.41,24.05,22.42,20.6,6.3,29,2.1,East
+karnataka,Karnataka,कर्नाटक,state,68962000,official_projection,61095297,30966657,30128640,191791.0,319,973,948,75.36,38.67,15.6,15.2,6.8,14,1.5,South
+kerala,Kerala,केरल,state,36207000,official_projection,33406061,16027412,17378649,38852.0,860,1084,964,94.0,47.7,4.91,12.3,7.2,5,1.5,South
+ladakh,Ladakh,लद्दाख,ut,305000,official_projection,274289,156756,117533,59146.0,5,750,966,74.28,22.61,15.96,14.6,5.5,4,,North
+lakshadweep,Lakshadweep,लक्षद्वीप,ut,70000,official_projection,64473,33123,31350,30.0,2149,946,911,91.85,78.07,6.3,13.4,5.5,9,,Islands
+madhya-pradesh,Madhya Pradesh,मध्य प्रदेश,state,89673000,official_projection,72626809,37612306,35014503,308252.0,236,931,918,69.32,27.63,20.35,22.5,6.8,37,2.4,Central
+maharashtra,Maharashtra,महाराष्ट्र,state,129308000,official_projection,112374333,58243056,54131277,307713.0,365,929,894,82.34,45.22,15.99,14.0,6.1,14,1.4,West
+manipur,Manipur,मणिपुर,state,3311000,official_projection,2855794,1438586,1417208,22327.0,128,985,930,76.94,29.21,24.5,13.0,4.5,3,,Northeast
+meghalaya,Meghalaya,मेघालय,state,3440000,official_projection,2966889,1491832,1475057,22429.0,132,989,970,74.43,20.07,27.95,22.7,5.5,34,,Northeast
+mizoram,Mizoram,मिज़ोरम,state,1272000,official_projection,1097206,555339,541867,21081.0,52,976,970,91.33,52.11,23.48,14.2,5.9,13,,Northeast
+nagaland,Nagaland,नागालैंड,state,2294000,official_projection,1978502,1024649,953853,16579.0,119,931,943,79.55,28.86,-0.58,13.6,5.5,10,,Northeast
+odisha,Odisha,ओडिशा,state,44677000,official_projection,41974218,21212136,20762082,155707.0,270,979,941,72.87,16.69,14.05,16.0,7.7,30,1.7,East
+puducherry,Puducherry,पुडुचेरी,ut,1757000,official_projection,1247953,612511,635442,490.0,2547,1037,967,85.85,68.33,28.08,12.1,6.4,7,,South
+punjab,Punjab,पंजाब,state,31318000,official_projection,27743338,14639465,13103873,50362.0,551,895,846,75.84,37.48,13.89,13.8,7.3,17,1.5,North
+rajasthan,Rajasthan,राजस्थान,state,83642000,official_projection,68548437,35550997,32997440,342239.0,200,928,888,66.11,24.87,21.31,22.9,5.9,29,2.3,North
+sikkim,Sikkim,सिक्किम,state,708000,official_projection,610577,323070,287507,7096.0,86,890,957,81.42,25.15,12.89,14.7,4.8,6,,Northeast
+tamil-nadu,Tamil Nadu,तमिलनाडु,state,77546000,official_projection,72147030,36137975,36009055,130060.0,555,996,943,80.09,48.4,15.61,12.0,6.9,12,1.3,South
+telangana,Telangana,तेलंगाना,state,38636000,official_projection,34953587,17586799,17366788,113416.0,308,987,932,66.52,38.79,13.61,15.8,6.3,18,1.5,South
+tripura,Tripura,त्रिपुरा,state,4260000,official_projection,3673917,1874376,1799541,10486.0,350,960,957,87.22,26.17,14.84,15.3,6.2,15,,Northeast
+uttar-pradesh,Uttar Pradesh,उत्तर प्रदेश,state,242859000,official_projection,199812341,104480510,95331831,240928.0,829,912,902,67.68,22.27,20.23,23.6,6.5,37,2.6,North
+uttarakhand,Uttarakhand,उत्तराखंड,state,11993000,official_projection,10086292,5137773,4948519,53483.0,189,963,890,78.82,30.23,18.81,16.9,6.1,20,1.7,North
+west-bengal,West Bengal,पश्चिम बंगाल,state,100522000,official_projection,91276115,46809027,44467088,88752.0,1028,950,956,76.26,31.87,13.84,14.0,5.7,17,1.3,East
