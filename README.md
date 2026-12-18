@@ -128,6 +128,12 @@ Review notes: the run found the highest average demand in summer and a positive 
 
 The executed [NumPy fundamentals notebook](./notebooks/week1_day1_numpy.ipynb) creates 1D, 2D, and 3D arrays; demonstrates broadcasting, vectorized arithmetic, and matrix multiplication; and uses NumPy to calculate statistics from `data/sample_dataset.csv`. On this 731-row dataset, mean daily rentals are 4,504.35, population standard deviation is 1,935.89, and temperature/rentals correlation is 0.6275. The correlation is descriptive, not causal.
 
+## Week 1 Day 2: Pandas for data manipulation
+
+The executed [Pandas lesson notebook](./notebooks/week1_day2_pandas.ipynb) loads the 36 Indian states and union territories from `data/india-states.csv`, inspects the data, and demonstrates filtering, `groupby`, `merge`, and `pivot_table`. It exports the cleaned dataset to `data/exports/india_states_cleaned.csv` and `data/exports/india_states_cleaned.parquet`. For this small table, the CSV is 6,377 bytes and Parquet is 18,004 bytes; Parquet metadata overhead makes it larger at this scale.
+
+The state dataset is attributed to [GlobeMetrics](https://globemetrics.org/downloads/india-states.csv) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its source notes cite Census of India 2011 (ORGI) and RGI Technical Group projections. Census counts and 2026 projections are kept in separate columns, and the notebook's region labels are for teaching purposes.
+
 ## Week 2 Day 1: EDA
 
 The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) summarizes `cnt`, plots and saves its distribution, reports the three strongest numeric correlations with the target while excluding target components, and lists columns exceeding 5% missing values. On this dataset, `cnt` ranges from 22 to 8,714 (mean 4,504); there are no columns above the missingness threshold. The histogram shows substantial daily variation, so later model evaluation will use chronological splits rather than assuming a normal target distribution.
