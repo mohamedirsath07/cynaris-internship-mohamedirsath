@@ -134,6 +134,12 @@ The executed [Pandas lesson notebook](./notebooks/week1_day2_pandas.ipynb) loads
 
 The state dataset is attributed to [GlobeMetrics](https://globemetrics.org/downloads/india-states.csv) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its source notes cite Census of India 2011 (ORGI) and RGI Technical Group projections. Census counts and 2026 projections are kept in separate columns, and the notebook's region labels are for teaching purposes.
 
+## Week 1 Day 3: Data loading, cleaning and inspection
+
+The executed [loading and cleaning notebook](./notebooks/week1_day3_loading_cleaning.ipynb) loads `data/sample_dataset.csv` with pandas, inspects the 731-row, 16-column structure and dtypes, runs the reusable cleaning helper, and verifies `data/cleaned_dataset.csv`. The source and cleaned datasets contain zero missing values, so the source case preserves all rows and columns. Synthetic records verify numeric median imputation, categorical mode imputation, and dropping a column above the 40% missing-value threshold.
+
+Run `python preprocessing/cleaning.py` to recreate the cleaned CSV. Run `python -m unittest discover -s tests -v` to execute the four focused cleaning tests. The helper rejects empty data and preserves an assertion that cleaning leaves no missing values.
+
 ## Week 2 Day 1: EDA
 
 The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) summarizes `cnt`, plots and saves its distribution, reports the three strongest numeric correlations with the target while excluding target components, and lists columns exceeding 5% missing values. On this dataset, `cnt` ranges from 22 to 8,714 (mean 4,504); there are no columns above the missingness threshold. The histogram shows substantial daily variation, so later model evaluation will use chronological splits rather than assuming a normal target distribution.
