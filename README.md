@@ -134,6 +134,12 @@ The executed [Pandas lesson notebook](./notebooks/week1_day2_pandas.ipynb) loads
 
 The state dataset is attributed to [GlobeMetrics](https://globemetrics.org/downloads/india-states.csv) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its source notes cite Census of India 2011 (ORGI) and RGI Technical Group projections. Census counts and 2026 projections are kept in separate columns, and the notebook's region labels are for teaching purposes.
 
+## Week 1 Day 3: Data loading, cleaning and inspection
+
+The executed [loading and cleaning notebook](./notebooks/week1_day3_loading_cleaning.ipynb) loads `data/sample_dataset.csv` with pandas, inspects the 731-row, 16-column structure and dtypes, runs the reusable cleaning helper, and verifies `data/cleaned_dataset.csv`. The source and cleaned datasets contain zero missing values, so the source case preserves all rows and columns. Synthetic records verify numeric median imputation, categorical mode imputation, and dropping a column above the 40% missing-value threshold.
+
+Run `python preprocessing/cleaning.py` to recreate the cleaned CSV. Run `python -m unittest discover -s tests -v` to execute the four focused cleaning tests. The helper rejects empty data and preserves an assertion that cleaning leaves no missing values.
+
 ## Week 2 Day 1: EDA
 
 The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) summarizes `cnt`, plots and saves its distribution, reports the three strongest numeric correlations with the target while excluding target components, and lists columns exceeding 5% missing values. On this dataset, `cnt` ranges from 22 to 8,714 (mean 4,504); there are no columns above the missingness threshold. The histogram shows substantial daily variation, so later model evaluation will use chronological splits rather than assuming a normal target distribution.
@@ -167,6 +173,12 @@ The saved artifact contains a `ColumnTransformer` with `StandardScaler` for nume
 ## Week 3 Day 1: Baseline classifier
 
 Run `python models/train_baseline.py` to prepare a chronological 80/20 split using the shared Week 2 preprocessing. Because the Week 3 comparison tasks include classifiers, the target is **high demand** (`cnt` at or above the training-period median of 4,200 rentals/day); the threshold is derived from training rows only. A `LogisticRegression` baseline reaches **0.884 accuracy** and **0.931 F1** on the latest 147 holdout days. Holdout records are saved to `models/linear_predictions.csv`, and both metrics are appended to `models/results.csv`. No holdout records or target-component fields are used as predictors.
+
+## Week 3 Linear Regression: Scikit-Learn
+
+Run `python models/train_linear_regression.py` to fit ordinary least-squares Linear Regression, Ridge, and Lasso on the 584-row chronological training split and evaluate predictions on the latest 147 holdout days. The executed [linear-regression notebook](./notebooks/week3_day1_linear_regression.ipynb) reports holdout MAE, MSE, RMSE, R², and residual plots. Plain Linear Regression reached **745.178 MAE**, **1,107,528.088 MSE**, **1,052.392 RMSE**, and **0.685 R²**; Ridge and Lasso were close but did not clearly improve the holdout score. Predictions are saved to `models/linear_regression_predictions.csv`, and the fitted plain model with its preprocessor is saved to `models/linear_regression_model.pkl`.
+
+![Linear regression residuals](./docs/week3_day1_linear_regression_residuals.png)
 
 ## Week 3 Day 2: Tree-based scoring
 
