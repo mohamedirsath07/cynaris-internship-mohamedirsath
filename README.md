@@ -140,6 +140,12 @@ The executed [loading and cleaning notebook](./notebooks/week1_day3_loading_clea
 
 Run `python preprocessing/cleaning.py` to recreate the cleaned CSV. Run `python -m unittest discover -s tests -v` to execute the four focused cleaning tests. The helper rejects empty data and preserves an assertion that cleaning leaves no missing values.
 
+## Week 1 Day 4: Exploratory Data Analysis
+
+The executed [EDA notebook](./notebooks/week1_day4_eda.ipynb) inspects the bike-share schema with `DataFrame.info()`, reports descriptive statistics and null counts, checks duplicate records and date coverage, and summarizes numeric rentals and categorical month/weather frequencies. Its saved plots show the `cnt` distribution and the ten most frequent month categories. The 731-row source has no missing or duplicate records; `casual` and `registered` sum to `cnt` on every row, so they must be excluded from model predictors to prevent target leakage.
+
+The notebook's approximately 200-word narrative discusses the two-year coverage limit, categorical numeric codes, chronological evaluation, and recommended preprocessing. Run all notebook cells from either the repository root or `notebooks/`; the distribution chart is saved to `docs/week1_day4_eda_distributions.png`.
+
 ## Week 2 Day 1: EDA
 
 The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) summarizes `cnt`, plots and saves its distribution, reports the three strongest numeric correlations with the target while excluding target components, and lists columns exceeding 5% missing values. On this dataset, `cnt` ranges from 22 to 8,714 (mean 4,504); there are no columns above the missingness threshold. The histogram shows substantial daily variation, so later model evaluation will use chronological splits rather than assuming a normal target distribution.
