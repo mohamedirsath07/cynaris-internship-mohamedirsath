@@ -182,6 +182,12 @@ Run `python preprocessing/pipeline.py` to load `data/cleaned_dataset.csv`, reche
 
 The saved artifact contains a `ColumnTransformer` with `StandardScaler` for numeric fields and one-hot encoding for categorical fields. No predictive estimator is trained by this preprocessing task; the output is ready to feed into a later modeling step.
 
+The [Titanic end-to-end notebook](./notebooks/week2_day5_titanic_pipeline.ipynb) applies the same train-only preprocessing principles to Seaborn's [Titanic example data](https://github.com/mwaskom/seaborn-data). It summarizes missingness and survival groups, engineers family and passenger-group features, imputes numeric and categorical values, one-hot encodes categories, scales numeric inputs, and exports separate train/test features, labels, and a complete fitted feature-engineering/preprocessing pipeline. The passenger group comes from Seaborn's `who` field or a name-derived title when names are available. `alive`, `boat`, and `body` are excluded to prevent target and post-outcome leakage. The saved pipeline can transform new unlabeled raw passenger rows. The raw dataset is fetched when the notebook runs and is not committed; network access is needed on the first run.
+
+Run `python preprocessing/titanic_pipeline.py` to fetch the example data and create `X_train.csv`, `y_train.csv`, `X_test.csv`, `y_test.csv`, and `titanic_preprocessor.joblib` under the ignored `data/processed/titanic/` directory. Pass `--input <path-to-csv>` to use a local Titanic CSV instead. The EDA chart is saved to `docs/week2_day5_titanic_pipeline_eda.png`.
+
+![Titanic source missingness and survival overview](./docs/week2_day5_titanic_pipeline_eda.png)
+
 ## Week 3 Day 1: Baseline classifier
 
 Run `python models/train_baseline.py` to prepare a chronological 80/20 split using the shared Week 2 preprocessing. Because the Week 3 comparison tasks include classifiers, the target is **high demand** (`cnt` at or above the training-period median of 4,200 rentals/day); the threshold is derived from training rows only. A `LogisticRegression` baseline reaches **0.884 accuracy** and **0.931 F1** on the latest 147 holdout days. Holdout records are saved to `models/linear_predictions.csv`, and both metrics are appended to `models/results.csv`. No holdout records or target-component fields are used as predictors.
