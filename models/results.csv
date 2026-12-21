@@ -17,3 +17,7 @@ lasso_regression,mae,745.3161358325564,2026-12-19
 lasso_regression,mse,1108347.071026158,2026-12-19
 lasso_regression,rmse,1052.7806376573224,2026-12-19
 lasso_regression,r2,0.6846090601395844,2026-12-19
+logistic_regression_baseline,accuracy,0.8843537414965986,2026-12-21
+logistic_regression_baseline,f1,0.9306122448979591,2026-12-21
+logistic_regression_smote,accuracy,0.8843537414965986,2026-12-21
+logistic_regression_smote,f1,0.9306122448979591,2026-12-21

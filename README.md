@@ -140,6 +140,12 @@ The executed [loading and cleaning notebook](./notebooks/week1_day3_loading_clea
 
 Run `python preprocessing/cleaning.py` to recreate the cleaned CSV. Run `python -m unittest discover -s tests -v` to execute the four focused cleaning tests. The helper rejects empty data and preserves an assertion that cleaning leaves no missing values.
 
+## Week 1 Day 4: Exploratory Data Analysis
+
+The executed [EDA notebook](./notebooks/week1_day4_eda.ipynb) inspects the bike-share schema with `DataFrame.info()`, reports descriptive statistics and null counts, checks duplicate records and date coverage, and summarizes numeric rentals and categorical month/weather frequencies. Its saved plots show the `cnt` distribution and the ten most frequent month categories. The 731-row source has no missing or duplicate records; `casual` and `registered` sum to `cnt` on every row, so they must be excluded from model predictors to prevent target leakage.
+
+The notebook's approximately 200-word narrative discusses the two-year coverage limit, categorical numeric codes, chronological evaluation, and recommended preprocessing. Run all notebook cells from either the repository root or `notebooks/`; the distribution chart is saved to `docs/week1_day4_eda_distributions.png`.
+
 ## Week 2 Day 1: EDA
 
 The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) summarizes `cnt`, plots and saves its distribution, reports the three strongest numeric correlations with the target while excluding target components, and lists columns exceeding 5% missing values. On this dataset, `cnt` ranges from 22 to 8,714 (mean 4,504); there are no columns above the missingness threshold. The histogram shows substantial daily variation, so later model evaluation will use chronological splits rather than assuming a normal target distribution.
@@ -149,6 +155,12 @@ The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) s
 ## Week 2 Day 2: Missing-data handling
 
 The source dataset has **zero missing values**, so the committed `data/cleaned_dataset.csv` keeps all 731 rows and 16 original columns unchanged. `preprocessing/cleaning.py` applies median imputation to numeric columns, mode imputation (or `Unknown` if no mode exists) to categorical columns, drops columns with more than 40% missing values, and asserts that no missing values remain. Its strategy is also tested with synthetic missing values so the no-missing source case does not bypass coverage of the imputation rules.
+
+## Week 2 Day 3: Handling imbalanced data with SMOTE
+
+Run `python models/train_smote.py` or open the executed [SMOTE notebook](./notebooks/week2_day3_smote_imbalanced_data.ipynb) to compare the untreated logistic baseline with logistic regression trained after training-only SMOTE. The chronological training split has 292 low-demand and 292 high-demand records, so SMOTE leaves it unchanged. On the untouched 147-row holdout, baseline and SMOTE both reach **0.884 accuracy** and **0.931 F1**, showing that SMOTE is not guaranteed to improve performance. SMOTE predictions are saved to `models/smote_predictions.csv`, and the model name/metrics are recorded in `models/results.csv`.
+
+The synthetic example deliberately starts with four low-demand and five high-demand rows, demonstrating that SMOTE creates synthetic minority observations and balances the training classes. The tests in `tests/test_smote.py` verify class balancing and preserve holdout independence.
 
 ## Week 2 Day 3: Feature engineering
 
