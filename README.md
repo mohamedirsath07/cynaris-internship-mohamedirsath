@@ -146,6 +146,14 @@ The executed [EDA notebook](./notebooks/week1_day4_eda.ipynb) inspects the bike-
 
 The notebook's approximately 200-word narrative discusses the two-year coverage limit, categorical numeric codes, chronological evaluation, and recommended preprocessing. Run all notebook cells from either the repository root or `notebooks/`; the distribution chart is saved to `docs/week1_day4_eda_distributions.png`.
 
+## Week 1 Day 5: Data visualization with Matplotlib and Seaborn
+
+The executed [visualization notebook](./notebooks/week1_day5_visualization.ipynb) uses the bike-share data for a six-panel dashboard covering rental-count distributions, weather and season categories, temperature relationships, monthly trends, and correlations. It also plots reproducible synthetic training/validation loss and accuracy curves, clearly labeled as illustrative rather than measured model results. The notebook maps source codes to readable labels, excludes target components from the correlation view, and includes a completed self-review checklist.
+
+![Bike-share visualization dashboard](./docs/week1_day5_visualization_dashboard.png)
+
+![Illustrative training and validation curves](./docs/week1_day5_training_curves.png)
+
 ## Week 2 Day 1: EDA
 
 The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) summarizes `cnt`, plots and saves its distribution, reports the three strongest numeric correlations with the target while excluding target components, and lists columns exceeding 5% missing values. On this dataset, `cnt` ranges from 22 to 8,714 (mean 4,504); there are no columns above the missingness threshold. The histogram shows substantial daily variation, so later model evaluation will use chronological splits rather than assuming a normal target distribution.
