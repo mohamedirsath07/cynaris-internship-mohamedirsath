@@ -150,6 +150,12 @@ The executed notebook [week2_day1_eda.ipynb](./notebooks/week2_day1_eda.ipynb) s
 
 The source dataset has **zero missing values**, so the committed `data/cleaned_dataset.csv` keeps all 731 rows and 16 original columns unchanged. `preprocessing/cleaning.py` applies median imputation to numeric columns, mode imputation (or `Unknown` if no mode exists) to categorical columns, drops columns with more than 40% missing values, and asserts that no missing values remain. Its strategy is also tested with synthetic missing values so the no-missing source case does not bypass coverage of the imputation rules.
 
+## Week 2 Day 3: Handling imbalanced data with SMOTE
+
+Run `python models/train_smote.py` or open the executed [SMOTE notebook](./notebooks/week2_day3_smote_imbalanced_data.ipynb) to compare the untreated logistic baseline with logistic regression trained after training-only SMOTE. The chronological training split has 292 low-demand and 292 high-demand records, so SMOTE leaves it unchanged. On the untouched 147-row holdout, baseline and SMOTE both reach **0.884 accuracy** and **0.931 F1**, showing that SMOTE is not guaranteed to improve performance. SMOTE predictions are saved to `models/smote_predictions.csv`, and the model name/metrics are recorded in `models/results.csv`.
+
+The synthetic example deliberately starts with four low-demand and five high-demand rows, demonstrating that SMOTE creates synthetic minority observations and balances the training classes. The tests in `tests/test_smote.py` verify class balancing and preserve holdout independence.
+
 ## Week 2 Day 3: Feature engineering
 
 The executed [feature engineering notebook](./notebooks/feature_engineering.ipynb) adds calendar year/month/day-of-week/day-of-year, a weekend indicator, a temperature × humidity interaction, and cool/mild/warm/hot temperature bands. The calendar fields express recurring timing patterns, while the interaction and bins test plausible non-linear weather relationships. All 731 rows remain, and the engineered table has 23 columns with zero missing values. EDA is rerun in the notebook; descriptive correlations alone do not establish predictive value.
