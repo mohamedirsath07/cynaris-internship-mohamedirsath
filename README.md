@@ -166,11 +166,15 @@ The synthetic example deliberately starts with four low-demand and five high-dem
 
 The executed [feature engineering notebook](./notebooks/feature_engineering.ipynb) adds calendar year/month/day-of-week/day-of-year, a weekend indicator, a temperature × humidity interaction, and cool/mild/warm/hot temperature bands. The calendar fields express recurring timing patterns, while the interaction and bins test plausible non-linear weather relationships. All 731 rows remain, and the engineered table has 23 columns with zero missing values. EDA is rerun in the notebook; descriptive correlations alone do not establish predictive value.
 
-## Week 2 Day 4: Scaling
+## Week 2 Day 4: Scaling, train/test split, and cross-validation
 
 The executed [scaling notebook](./notebooks/scaling.ipynb) sorts by date, reserves the latest 20% (147 records) as holdout, and fits `StandardScaler` plus `OneHotEncoder` on the earliest 584 training rows only. It compares the temperature distribution before and after scaling and saves the fitted preprocessing transformer to `models/scaler.pkl` for reuse. Fitting only on training dates prevents holdout-distribution leakage; scaling is useful for gradient/distance-based models, though tree models typically do not require it.
 
 ![Training temperature before and after scaling](./docs/week2_scaling_comparison.png)
+
+The executed [train/test and cross-validation notebook](./notebooks/week2_day4_train_test_cross_validation.ipynb) adds a final chronological 80/20 holdout and five expanding-window `TimeSeriesSplit` folds on the training period. Ridge pipelines compare `StandardScaler`, `MinMaxScaler`, and `RobustScaler`; a Random Forest provides an unscaled tree-model comparison. Each scaler and encoder lives inside its pipeline, so it is fit independently within each fold. The notebook saves fold, holdout, and prediction-plot evidence to `docs/week2_day4_train_test_cross_validation.png`.
+
+![Chronological train/test and cross-validation results](./docs/week2_day4_train_test_cross_validation.png)
 
 ## Week 2 Day 1: Feature engineering and encoding
 
