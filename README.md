@@ -216,6 +216,12 @@ Run `python models/train_svm_knn.py` to compare an RBF-kernel Support Vector Mac
 
 Observed holdout results: RBF SVM reached **0.755 accuracy** and **0.832 F1**; five-neighbor KNN reached **0.660 accuracy** and **0.747 F1**. Both used the same 584-row training split and 147-day holdout.
 
+## Week 3 Day 5: Hyperparameter tuning
+
+Run `python models/train_hyperparameter_tuning.py` to tune SVM and KNN using forward-chaining `TimeSeriesSplit` cross-validation on the 584 training rows. GridSearchCV searches RBF-SVM `C` and `gamma`; RandomizedSearchCV searches KNN neighbor count, weighting, and metric. The selected estimators are evaluated once on the untouched 147-day holdout, with predictions, metrics, best parameters, and fitted artifacts saved in `models/` and `data/`.
+
+Observed tuned holdout results: RBF SVM selected `C=10` and `gamma=scale`, reaching **0.796 accuracy** and **0.866 F1**. Randomized KNN selected 23 neighbors with Euclidean distance and uniform weights, reaching **0.687 accuracy** and **0.772 F1**. Cross-validation and holdout scores are kept separate.
+
 ## Week 3 Day 4: Selected model
 
 Run `python models/train_best_model.py` to select the highest-F1 model from `models/results.csv` and refit its implementation on all 731 available labeled days. Logistic Regression is selected with a chronological holdout F1 of **0.931** (accuracy **0.884**); that score is from model selection before refitting, not from the final all-data artifact. The final estimator and fitted preprocessing transformer are saved together as `models/best_model.pkl`. The accompanying [model card](./models/model_card.md) documents data, metrics, intended use, and limitations; the mentor review gate remains for review.
