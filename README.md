@@ -192,6 +192,8 @@ Run `python preprocessing/titanic_pipeline.py` to fetch the example data and cre
 
 Run `python models/train_baseline.py` to prepare a chronological 80/20 split using the shared Week 2 preprocessing. Because the Week 3 comparison tasks include classifiers, the target is **high demand** (`cnt` at or above the training-period median of 4,200 rentals/day); the threshold is derived from training rows only. A `LogisticRegression` baseline reaches **0.884 accuracy** and **0.931 F1** on the latest 147 holdout days. Holdout records are saved to `models/linear_predictions.csv`, and both metrics are appended to `models/results.csv`. No holdout records or target-component fields are used as predictors.
 
+Run `python models/train_baseline.py` for the complete Week 3 Day 2 logistic-regression lesson. The [logistic-regression notebook](./notebooks/week3_day2_logistic_regression.ipynb) contains the core binary-classification workflow and classification report. The script also identifies the largest absolute coefficients and reports ROC-AUC for the chronological holdout. The visualization artifacts are `docs/week3_day2_logistic_confusion_matrix.png` and `docs/week3_day2_logistic_roc_curve.png`. Logistic regression uses the sigmoid function for binary decisions and softmax for multinomial class probabilities.
+
 ## Week 3 Linear Regression: Scikit-Learn
 
 Run `python models/train_linear_regression.py` to fit ordinary least-squares Linear Regression, Ridge, and Lasso on the 584-row chronological training split and evaluate predictions on the latest 147 holdout days. The executed [linear-regression notebook](./notebooks/week3_day1_linear_regression.ipynb) reports holdout MAE, MSE, RMSE, R², and residual plots. Plain Linear Regression reached **745.178 MAE**, **1,107,528.088 MSE**, **1,052.392 RMSE**, and **0.685 R²**; Ridge and Lasso were close but did not clearly improve the holdout score. Predictions are saved to `models/linear_regression_predictions.csv`, and the fitted plain model with its preprocessor is saved to `models/linear_regression_model.pkl`.
@@ -202,9 +204,17 @@ Run `python models/train_linear_regression.py` to fit ordinary least-squares Lin
 
 Run `python models/train_random_forest.py` to train a `RandomForestClassifier` on the same features, train-only 4,200-rental threshold, and chronological holdout. The forest scores **0.769 accuracy** and **0.845 F1**, below the logistic baseline on this time-based split, so it is recorded as a comparison rather than described as an improvement. Its 147 holdout scores are stored in `data/scored_records.csv`; metrics are appended to `models/results.csv`. The script reports its top five transformed-feature importances and saves the fitted estimator in `models/random_forest_classifier.pkl`.
 
+The accompanying [tree-based classifier notebook](./notebooks/week3_day2_decision_tree_random_forest.ipynb) demonstrates overfitting risk, pruning through `max_depth`, and impurity-based feature importance. Ensemble bagging gives Random Forests many diverse trees with different bootstrap samples and feature choices.
+
 ## Week 3 Day 3: Interpretable tree rules
 
 Run `python models/train_decision_tree.py` to fit a `DecisionTreeClassifier(max_depth=5)` on the same train-only threshold and chronological holdout. The tree achieves **0.721 accuracy** and **0.808 F1**, and its comparable metrics are appended to `models/results.csv`. Human-readable rules are saved in `models/decision_tree_rules.txt`; a top-feature importance plot is saved in `models/feature_importances.png`.
+
+## Week 3 Day 4: SVM and KNN
+
+Run `python models/train_svm_knn.py` to compare an RBF-kernel Support Vector Machine with a 5-neighbor KNN classifier. Both receive the shared train-fitted, standardized and encoded features and the chronological holdout. The script prints accuracy, F1, and a classification report, saves holdout predictions, and appends comparable metrics to `models/results.csv`. The lesson notebook is at `notebooks/week3_day4_svm_knn.ipynb`.
+
+Observed holdout results: RBF SVM reached **0.755 accuracy** and **0.832 F1**; five-neighbor KNN reached **0.660 accuracy** and **0.747 F1**. Both used the same 584-row training split and 147-day holdout.
 
 ## Week 3 Day 4: Selected model
 
