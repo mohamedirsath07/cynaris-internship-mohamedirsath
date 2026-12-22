@@ -210,6 +210,12 @@ The accompanying [tree-based classifier notebook](./notebooks/week3_day2_decisio
 
 Run `python models/train_decision_tree.py` to fit a `DecisionTreeClassifier(max_depth=5)` on the same train-only threshold and chronological holdout. The tree achieves **0.721 accuracy** and **0.808 F1**, and its comparable metrics are appended to `models/results.csv`. Human-readable rules are saved in `models/decision_tree_rules.txt`; a top-feature importance plot is saved in `models/feature_importances.png`.
 
+## Week 3 Day 4: SVM and KNN
+
+Run `python models/train_svm_knn.py` to compare an RBF-kernel Support Vector Machine with a 5-neighbor KNN classifier. Both receive the shared train-fitted, standardized and encoded features and the chronological holdout. The script prints accuracy, F1, and a classification report, saves holdout predictions, and appends comparable metrics to `models/results.csv`. The lesson notebook is at `notebooks/week3_day4_svm_knn.ipynb`.
+
+Observed holdout results: RBF SVM reached **0.755 accuracy** and **0.832 F1**; five-neighbor KNN reached **0.660 accuracy** and **0.747 F1**. Both used the same 584-row training split and 147-day holdout.
+
 ## Week 3 Day 4: Selected model
 
 Run `python models/train_best_model.py` to select the highest-F1 model from `models/results.csv` and refit its implementation on all 731 available labeled days. Logistic Regression is selected with a chronological holdout F1 of **0.931** (accuracy **0.884**); that score is from model selection before refitting, not from the final all-data artifact. The final estimator and fitted preprocessing transformer are saved together as `models/best_model.pkl`. The accompanying [model card](./models/model_card.md) documents data, metrics, intended use, and limitations; the mentor review gate remains for review.
