@@ -43,6 +43,15 @@ class ModelApiTests(unittest.TestCase):
             response = client.post("/predict", json=invalid)
             self.assertEqual(response.status_code, 422)
 
+    def test_sentiment_route_uses_trained_artifact(self) -> None:
+        with TestClient(app) as client:
+            response = client.post(
+                "/sentiment",
+                json={"text": "The product is excellent and easy to use"},
+            )
+            self.assertEqual(response.status_code, 200)
+            self.assertIn(response.json()["sentiment"], {"negative", "neutral", "positive"})
+
 
 if __name__ == "__main__":
     unittest.main()

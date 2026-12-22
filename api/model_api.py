@@ -13,6 +13,7 @@ from preprocessing.features import engineer_features
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = PROJECT_ROOT / "models" / "best_model.pkl"
+SENTIMENT_MODEL_PATH = PROJECT_ROOT / "models" / "logistic_regression_sentiment.joblib"
 EXCLUDED_FEATURES = {"instant", "casual", "registered", "cnt", "dteday"}
 
 
@@ -46,11 +47,29 @@ class PredictionResponse(BaseModel):
     threshold: float
 
 
+class SentimentRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=2_000)
+
+
+class SentimentResponse(BaseModel):
+    text: str
+    sentiment: str
+
+
 @lru_cache(maxsize=1)
 def load_model_bundle() -> dict[str, object]:
     if not MODEL_PATH.is_file():
         raise FileNotFoundError(f"Model artifact not found: {MODEL_PATH}")
     return joblib.load(MODEL_PATH)
+
+
+@lru_cache(maxsize=1)
+def load_sentiment_model():
+    if not SENTIMENT_MODEL_PATH.is_file():
+        raise FileNotFoundError(
+            f"Sentiment artifact not found: {SENTIMENT_MODEL_PATH}"
+        )
+    return joblib.load(SENTIMENT_MODEL_PATH)
 
 
 app = FastAPI(
@@ -100,6 +119,18 @@ def predict(request: BikeDayRequest) -> PredictionResponse:
             high_demand_probability=probability,
             threshold=threshold,
         )
+    except HTTPException:
+        raise
+    except Exception as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+
+
+@app.post("/sentiment", response_model=SentimentResponse)
+def sentiment(request: SentimentRequest) -> SentimentResponse:
+    try:
+        pipeline = load_sentiment_model()
+        sentiment_label = str(pipeline.predict([request.text])[0])
+        return SentimentResponse(text=request.text, sentiment=sentiment_label)
     except HTTPException:
         raise
     except Exception as error:
