@@ -1,0 +1,92 @@
+[
+  {
+    "penalty": "l1",
+    "C": 0.01,
+    "cv_f1_mean": 0.0,
+    "cv_f1_std": 0.0,
+    "holdout_accuracy": 0.6326530612244898,
+    "holdout_f1": 0.7216494845360825,
+    "zero_coefficients": 64
+  },
+  {
+    "penalty": "l1",
+    "C": 0.1,
+    "cv_f1_mean": 0.4922815467650475,
+    "cv_f1_std": 0.24998380551611926,
+    "holdout_accuracy": 0.7551020408163265,
+    "holdout_f1": 0.8333333333333334,
+    "zero_coefficients": 54
+  },
+  {
+    "penalty": "l1",
+    "C": 1.0,
+    "cv_f1_mean": 0.6413191859022089,
+    "cv_f1_std": 0.34981474518667044,
+    "holdout_accuracy": 0.8775510204081632,
+    "holdout_f1": 0.9274193548387096,
+    "zero_coefficients": 27
+  },
+  {
+    "penalty": "l1",
+    "C": 10.0,
+    "cv_f1_mean": 0.6698853693050985,
+    "cv_f1_std": 0.3558067764180147,
+    "holdout_accuracy": 0.8639455782312925,
+    "holdout_f1": 0.9180327868852459,
+    "zero_coefficients": 10
+  },
+  {
+    "penalty": "l1",
+    "C": 100.0,
+    "cv_f1_mean": 0.6600386847195358,
+    "cv_f1_std": 0.34329269963963466,
+    "holdout_accuracy": 0.8503401360544217,
+    "holdout_f1": 0.9083333333333333,
+    "zero_coefficients": 5
+  },
+  {
+    "penalty": "l2",
+    "C": 0.01,
+    "cv_f1_mean": 0.3165266106442577,
+    "cv_f1_std": 0.3514931837162221,
+    "holdout_accuracy": 0.7210884353741497,
+    "holdout_f1": 0.8019323671497585,
+    "zero_coefficients": 0
+  },
+  {
+    "penalty": "l2",
+    "C": 0.1,
+    "cv_f1_mean": 0.6306333827936341,
+    "cv_f1_std": 0.29966997536324386,
+    "holdout_accuracy": 0.8435374149659864,
+    "holdout_f1": 0.9012875536480687,
+    "zero_coefficients": 0
+  },
+  {
+    "penalty": "l2",
+    "C": 1.0,
+    "cv_f1_mean": 0.6395473116165258,
+    "cv_f1_std": 0.3427370359125527,
+    "holdout_accuracy": 0.8843537414965986,
+    "holdout_f1": 0.9306122448979591,
+    "zero_coefficients": 0
+  },
+  {
+    "penalty": "l2",
+    "C": 10.0,
+    "cv_f1_mean": 0.6686378112596368,
+    "cv_f1_std": 0.35471901095279756,
+    "holdout_accuracy": 0.8707482993197279,
+    "holdout_f1": 0.9218106995884774,
+    "zero_coefficients": 0
+  },
+  {
+    "penalty": "l2",
+    "C": 100.0,
+    "cv_f1_mean": 0.6642950503024706,
+    "cv_f1_std": 0.35241598456226625,
+    "holdout_accuracy": 0.8571428571428571,
+    "holdout_f1": 0.9128630705394191,
+    "zero_coefficients": 0
+  }
+]

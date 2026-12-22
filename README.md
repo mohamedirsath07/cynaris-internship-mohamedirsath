@@ -228,6 +228,12 @@ Run `python models/evaluate_classification_metrics.py` to measure binary-demand 
 
 At the default 0.50 threshold, the logistic baseline achieved **0.884 accuracy**, **0.934 precision**, **0.927 recall**, **0.931 F1**, **0.920 ROC-AUC**, and **0.983 average precision**. The threshold sweep showed higher recall at 0.40 and higher precision at 0.70.
 
+## Week 4 Day 2: Bias-variance tradeoff and regularization
+
+Run `python models/analyze_bias_variance.py` to compare logistic L1 and L2 regularization and plot learning curves. Cross-validation uses forward-chaining `TimeSeriesSplit`, keeping later holdout dates unseen until final evaluation. Lower `C` means stronger regularization; L1 can reduce coefficients to zero, while L2 shrinks coefficients without removing features.
+
+The comparison shows L1 `C=1.0` reached **0.878 holdout accuracy** and **0.927 F1** with 27 zero coefficients. L2 `C=1.0` reached **0.884 accuracy** and **0.931 F1** with no exact zero coefficients.
+
 ## Week 3 Day 4: Selected model
 
 Run `python models/train_best_model.py` to select the highest-F1 model from `models/results.csv` and refit its implementation on all 731 available labeled days. Logistic Regression is selected with a chronological holdout F1 of **0.931** (accuracy **0.884**); that score is from model selection before refitting, not from the final all-data artifact. The final estimator and fitted preprocessing transformer are saved together as `models/best_model.pkl`. The accompanying [model card](./models/model_card.md) documents data, metrics, intended use, and limitations; the mentor review gate remains for review.
