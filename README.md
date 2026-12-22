@@ -204,6 +204,8 @@ Run `python models/train_linear_regression.py` to fit ordinary least-squares Lin
 
 Run `python models/train_random_forest.py` to train a `RandomForestClassifier` on the same features, train-only 4,200-rental threshold, and chronological holdout. The forest scores **0.769 accuracy** and **0.845 F1**, below the logistic baseline on this time-based split, so it is recorded as a comparison rather than described as an improvement. Its 147 holdout scores are stored in `data/scored_records.csv`; metrics are appended to `models/results.csv`. The script reports its top five transformed-feature importances and saves the fitted estimator in `models/random_forest_classifier.pkl`.
 
+The accompanying [tree-based classifier notebook](./notebooks/week3_day2_decision_tree_random_forest.ipynb) demonstrates overfitting risk, pruning through `max_depth`, and impurity-based feature importance. Ensemble bagging gives Random Forests many diverse trees with different bootstrap samples and feature choices.
+
 ## Week 3 Day 3: Interpretable tree rules
 
 Run `python models/train_decision_tree.py` to fit a `DecisionTreeClassifier(max_depth=5)` on the same train-only threshold and chronological holdout. The tree achieves **0.721 accuracy** and **0.808 F1**, and its comparable metrics are appended to `models/results.csv`. Human-readable rules are saved in `models/decision_tree_rules.txt`; a top-feature importance plot is saved in `models/feature_importances.png`.
