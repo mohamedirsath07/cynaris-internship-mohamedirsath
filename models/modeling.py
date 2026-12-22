@@ -3,7 +3,12 @@ from datetime import date
 from pathlib import Path
 
 import pandas as pd
-from sklearn.metrics import accuracy_score, f1_score
+from sklearn.metrics import (
+    accuracy_score,
+    f1_score,
+    precision_score,
+    recall_score,
+)
 
 from preprocessing.pipeline import preprocess
 
@@ -91,6 +96,19 @@ def classification_metrics(
     """Return comparable binary-demand classification metrics."""
     return {
         "accuracy": float(accuracy_score(actual, predicted)),
+        "f1": float(f1_score(actual, predicted, zero_division=0)),
+    }
+
+
+def detailed_classification_metrics(
+    actual: pd.Series,
+    predicted: pd.Series,
+) -> dict[str, float]:
+    """Return precision, recall, F1, and accuracy for binary predictions."""
+    return {
+        "accuracy": float(accuracy_score(actual, predicted)),
+        "precision": float(precision_score(actual, predicted, zero_division=0)),
+        "recall": float(recall_score(actual, predicted, zero_division=0)),
         "f1": float(f1_score(actual, predicted, zero_division=0)),
     }
 

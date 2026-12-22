@@ -222,6 +222,12 @@ Run `python models/train_hyperparameter_tuning.py` to tune SVM and KNN using for
 
 Observed tuned holdout results: RBF SVM selected `C=10` and `gamma=scale`, reaching **0.796 accuracy** and **0.866 F1**. Randomized KNN selected 23 neighbors with Euclidean distance and uniform weights, reaching **0.687 accuracy** and **0.772 F1**. Cross-validation and holdout scores are kept separate.
 
+## Week 4 Day 1: Model evaluation metrics
+
+Run `python models/evaluate_classification_metrics.py` to measure binary-demand accuracy, precision, recall, F1, ROC-AUC, and average precision on the 147-day chronological holdout. It compares 0.40, 0.50, 0.60, and 0.70 probability thresholds and saves the confusion matrix, ROC, precision-recall, and holdout-prediction artifacts. The [evaluation-metrics notebook](./notebooks/week4_day1_model_evaluation_metrics.ipynb) provides the reproducible classification-analysis workflow.
+
+At the default 0.50 threshold, the logistic baseline achieved **0.884 accuracy**, **0.934 precision**, **0.927 recall**, **0.931 F1**, **0.920 ROC-AUC**, and **0.983 average precision**. The threshold sweep showed higher recall at 0.40 and higher precision at 0.70.
+
 ## Week 3 Day 4: Selected model
 
 Run `python models/train_best_model.py` to select the highest-F1 model from `models/results.csv` and refit its implementation on all 731 available labeled days. Logistic Regression is selected with a chronological holdout F1 of **0.931** (accuracy **0.884**); that score is from model selection before refitting, not from the final all-data artifact. The final estimator and fitted preprocessing transformer are saved together as `models/best_model.pkl`. The accompanying [model card](./models/model_card.md) documents data, metrics, intended use, and limitations; the mentor review gate remains for review.
