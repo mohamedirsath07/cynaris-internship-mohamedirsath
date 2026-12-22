@@ -238,6 +238,10 @@ The comparison shows L1 `C=1.0` reached **0.878 holdout accuracy** and **0.927 F
 
 Run `python models/serialize_model.py` to train and save the selected logistic demand classifier in both joblib and pickle formats. The script also reloads each artifact, compares predictions against the in-memory estimator, and writes a serving smoke-test record. Serialization preserves the estimator, fitted preprocessor, feature names, target threshold, and training metadata together in `models/serialized_model.joblib` and `models/serialized_model.pkl`.
 
+## Week 4 Day 4: FastAPI model serving
+
+Run `python -m uvicorn api.model_api:app --reload` to start the bike-demand prediction API. `GET /health` reports artifact availability and model status, while `POST /predict` accepts one raw daily bike-share record and returns the high-demand label, probability, and training-period threshold. The endpoint reloads `models/best_model.pkl`, applies the saved fitted preprocessor, and rejects missing or invalid request fields. Run `python models/test_model_api.py` for a local request smoke test.
+
 ## Week 3 Day 4: Selected model
 
 Run `python models/train_best_model.py` to select the highest-F1 model from `models/results.csv` and refit its implementation on all 731 available labeled days. Logistic Regression is selected with a chronological holdout F1 of **0.931** (accuracy **0.884**); that score is from model selection before refitting, not from the final all-data artifact. The final estimator and fitted preprocessing transformer are saved together as `models/best_model.pkl`. The accompanying [model card](./models/model_card.md) documents data, metrics, intended use, and limitations; the mentor review gate remains for review.
