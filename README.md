@@ -216,6 +216,28 @@ Run `python models/train_svm_knn.py` to compare an RBF-kernel Support Vector Mac
 
 Observed holdout results: RBF SVM reached **0.755 accuracy** and **0.832 F1**; five-neighbor KNN reached **0.660 accuracy** and **0.747 F1**. Both used the same 584-row training split and 147-day holdout.
 
+## Week 3 Day 5: Hyperparameter tuning
+
+Run `python models/train_hyperparameter_tuning.py` to tune SVM and KNN using forward-chaining `TimeSeriesSplit` cross-validation on the 584 training rows. GridSearchCV searches RBF-SVM `C` and `gamma`; RandomizedSearchCV searches KNN neighbor count, weighting, and metric. The selected estimators are evaluated once on the untouched 147-day holdout, with predictions, metrics, best parameters, and fitted artifacts saved in `models/` and `data/`.
+
+Observed tuned holdout results: RBF SVM selected `C=10` and `gamma=scale`, reaching **0.796 accuracy** and **0.866 F1**. Randomized KNN selected 23 neighbors with Euclidean distance and uniform weights, reaching **0.687 accuracy** and **0.772 F1**. Cross-validation and holdout scores are kept separate.
+
+## Week 4 Day 1: Model evaluation metrics
+
+Run `python models/evaluate_classification_metrics.py` to measure binary-demand accuracy, precision, recall, F1, ROC-AUC, and average precision on the 147-day chronological holdout. It compares 0.40, 0.50, 0.60, and 0.70 probability thresholds and saves the confusion matrix, ROC, precision-recall, and holdout-prediction artifacts. The [evaluation-metrics notebook](./notebooks/week4_day1_model_evaluation_metrics.ipynb) provides the reproducible classification-analysis workflow.
+
+At the default 0.50 threshold, the logistic baseline achieved **0.884 accuracy**, **0.934 precision**, **0.927 recall**, **0.931 F1**, **0.920 ROC-AUC**, and **0.983 average precision**. The threshold sweep showed higher recall at 0.40 and higher precision at 0.70.
+
+## Week 4 Day 2: Bias-variance tradeoff and regularization
+
+Run `python models/analyze_bias_variance.py` to compare logistic L1 and L2 regularization and plot learning curves. Cross-validation uses forward-chaining `TimeSeriesSplit`, keeping later holdout dates unseen until final evaluation. Lower `C` means stronger regularization; L1 can reduce coefficients to zero, while L2 shrinks coefficients without removing features.
+
+The comparison shows L1 `C=1.0` reached **0.878 holdout accuracy** and **0.927 F1** with 27 zero coefficients. L2 `C=1.0` reached **0.884 accuracy** and **0.931 F1** with no exact zero coefficients.
+
+## Week 4 Day 3: Model serialization
+
+Run `python models/serialize_model.py` to train and save the selected logistic demand classifier in both joblib and pickle formats. The script also reloads each artifact, compares predictions against the in-memory estimator, and writes a serving smoke-test record. Serialization preserves the estimator, fitted preprocessor, feature names, target threshold, and training metadata together in `models/serialized_model.joblib` and `models/serialized_model.pkl`.
+
 ## Week 3 Day 4: Selected model
 
 Run `python models/train_best_model.py` to select the highest-F1 model from `models/results.csv` and refit its implementation on all 731 available labeled days. Logistic Regression is selected with a chronological holdout F1 of **0.931** (accuracy **0.884**); that score is from model selection before refitting, not from the final all-data artifact. The final estimator and fitted preprocessing transformer are saved together as `models/best_model.pkl`. The accompanying [model card](./models/model_card.md) documents data, metrics, intended use, and limitations; the mentor review gate remains for review.

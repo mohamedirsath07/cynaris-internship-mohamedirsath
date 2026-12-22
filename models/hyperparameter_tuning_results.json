@@ -1,0 +1,25 @@
+{
+  "svm_rbf_tuned": {
+    "metrics": {
+      "accuracy": 0.7959183673469388,
+      "f1": 0.8660714285714286
+    },
+    "best_params": {
+      "C": 10.0,
+      "gamma": "scale"
+    },
+    "best_cv_f1": 0.6397299443852491
+  },
+  "knn_tuned": {
+    "metrics": {
+      "accuracy": 0.6870748299319728,
+      "f1": 0.7722772277227723
+    },
+    "best_params": {
+      "metric": "euclidean",
+      "n_neighbors": 23,
+      "weights": "uniform"
+    },
+    "best_cv_f1": 0.6228861846044143
+  }
+}
