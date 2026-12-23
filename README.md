@@ -250,6 +250,10 @@ Run `python models/train_sentiment_classifier.py` to train TF-IDF + Logistic Reg
 
 Run `python models/responsible_ai_report.py` to measure operational subgroup selection rates for weather and working-day groups and to inspect coefficient-based contributions for the first holdout row. The report is saved to `models/responsible_ai_report.json`. It explicitly states that protected demographic fields are absent, so demographic or intersectional fairness cannot be established from this dataset. The notebook is `notebooks/week6_responsible_ai_bias_fairness_transparency.ipynb`, and the [model card](./models/model_card.md) includes responsible-AI cautions.
 
+## Week 6 Day 2: LangChain memory and conversation history
+
+Run `python models/langchain_memory_lesson.py` to demonstrate five retained conversation turns, a calculator tool, and a web-search stub. Run `python -m unittest tests.test_langchain_memory_lesson -v` for focused memory and tool tests. The Flask lesson routes are available at `/candidate/learn/lesson/673` and `/candidate/learn/lesson/674`; completion state is stored in the browser.
+
 ## Week 3 Day 4: Selected model
 
 Run `python models/train_best_model.py` to select the highest-F1 model from `models/results.csv` and refit its implementation on all 731 available labeled days. Logistic Regression is selected with a chronological holdout F1 of **0.931** (accuracy **0.884**); that score is from model selection before refitting, not from the final all-data artifact. The final estimator and fitted preprocessing transformer are saved together as `models/best_model.pkl`. The accompanying [model card](./models/model_card.md) documents data, metrics, intended use, and limitations; the mentor review gate remains for review.
