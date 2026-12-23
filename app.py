@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from flask import Flask, render_template_string
+from flask import Flask, jsonify, render_template_string
 
 from ai_ml.data_loader import load_dataset
 
@@ -102,6 +102,10 @@ LESSON_PAGE = r"""
     .project-card li:before { content:"i";position:absolute;left:9px;top:7px;width:16px;height:16px;border-radius:50%;background:#2b8c95;display:grid;place-items:center;font-size:8px;font-weight:bold;color:white; }
     .project-card .delivery { margin-top:10px;border:1px solid rgba(230,194,68,.25);background:rgba(214,174,59,.12);border-radius:6px;padding:10px 10px 10px 34px;position:relative;font-size:9.5px; }
     .project-card .delivery:before { content:"◆";position:absolute;left:11px;color:#efc75d; }
+    .tools-lesson .project-card { background:linear-gradient(135deg,#102f2c,#153d32); }
+    .lesson-pager { display:flex;gap:8px;margin-top:14px; }
+    .lesson-pager a { flex:1;border:1px solid #dfe5ee;border-radius:7px;padding:10px 12px;text-decoration:none;color:#33415a;background:white;font-size:10px;font-weight:700; }
+    .lesson-pager a:last-child { background:#078c91;color:white;text-align:right; }
     .completion { position:sticky;bottom:0;margin-top:18px;background:white;border:1px solid #e4e8ef;border-radius:8px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 -3px 12px rgba(45,63,90,.03); }
     .completion span { color:#75839b;font-size:10.5px; }
     .mark-btn { background:#3e97b2;color:white;border:0;border-radius:7px;padding:11px 20px;font-size:10.5px;font-weight:800; }
@@ -233,10 +237,13 @@ LESSON_PAGE = r"""
       markButton.style.background = complete ? '#168d73' : '#3e97b2';
     });
 
+    const lessonOrder = [673, 674, 675];
     document.querySelectorAll('.nav-btn').forEach((button) => {
       button.addEventListener('click', () => {
-        if (button.textContent.trim() === 'Prev') window.location.href = '/candidate/learn/lesson/673';
-        if (button.textContent.trim() === 'Next') window.location.href = '/candidate/learn/lesson/674';
+        const index = lessonOrder.indexOf(lessonId);
+        const direction = button.textContent.trim() === 'Prev' ? -1 : 1;
+        const target = lessonOrder[index + direction];
+        if (target) window.location.href = `/candidate/learn/lesson/${target}`;
       });
     });
 
@@ -250,6 +257,29 @@ LESSON_PAGE = r"""
     document.querySelectorAll('.code-btn').forEach((button) => {
       button.addEventListener('click', () => {
         const output = document.querySelector('.code-output');
+        if (lessonId === 675 && (button.textContent.includes('Run') || button.textContent.includes('Execute') || button.textContent.includes('Generate'))) {
+          output.textContent = 'Running the three agent tasks...';
+          fetch('/api/lesson/675/run')
+            .then((response) => {
+              if (!response.ok) throw new Error(`Request failed (${response.status})`);
+              return response.json();
+            })
+            .then((results) => {
+              output.textContent = results.map((item) => `${item.tool}: ${item.result}`).join(' | ');
+            })
+            .catch((error) => {
+              output.textContent = `Unable to run the agent demo: ${error.message}`;
+            });
+          return;
+        }
+        if (lessonId === 675 && button.textContent.includes('Explain')) {
+          output.textContent = 'The agent selects a tool from the task prefix: calculate: uses the calculator; search: uses the offline search stub.';
+          return;
+        }
+        if (lessonId === 675) {
+          output.textContent = 'Try: calculate: 12 * 4 or search: LangChain ReAct agents';
+          return;
+        }
         if (button.textContent.includes('Execute') || button.textContent.includes('Run')) {
           output.textContent = 'Turn 1-5 verified: conversation history was retained.';
         } else if (button.textContent.includes('Explain')) {
@@ -286,6 +316,47 @@ def memory_lesson():
     for old, new in replacements.items():
         page = page.replace(old, new)
     return render_template_string(page)
+
+
+@app.get("/candidate/learn/lesson/675")
+def tools_agents_lesson():
+    page = LESSON_PAGE.replace("<body>", '<body class="tools-lesson">')
+    replacements = {
+        "<title>LangChain Fundamentals - Cynaris Learning</title>": "<title>LangChain Tools &amp; Agents - Cynaris Learning</title>",
+        "Week 6<br>LangChain Fundamentals - Chains &amp; Prompts": "W6D3: LangChain Tools &amp; Agents",
+        "<span class=\"pill green\">Day 1</span>": '<span class="pill green">Day 3</span>',
+        "<h1>LangChain Fundamentals<br>— Chains &amp; Prompts</h1>": "<h1>W6D3: LangChain Tools &amp; Agents</h1>",
+        "Build and test a LangChain chain with prompts, memory, and an agent using two tools": "Build and test a LangChain chain with memory and a two-tool agent, then commit and push the changes",
+        "LangChain Fundamentals — Chains &amp; Prompts": "LangChain Tools &amp; Agents",
+        "LangChain Fundamentals? Chain · Prompt · Memory chain topic.": "W6D3: LangChain Tools &amp; Agents.",
+        "W6D6 LangChain Fundamentals — Chains &amp; Prompts": "W6D3: LangChain Tools &amp; Agents",
+        "<h3>How</h3>": "<h3>Practical Tasks</h3>",
+        "LangChain Fundamentals: Build Your First Chain": "LangChain Tutorial: Self-Reasoning Agents with Tools",
+        "Week 6 Day 1": "Week 6 Day 3",
+        "feat/wai_06-lang-chain": "feat/aiml-w6-[your-name]",
+        "Complete the main implementation Langchain Fundamentals": "Complete the main implementation: LangChain tools &amp; agents",
+        "Deliverables: Week 6 Day 3 — submit code, screenshots, and brief notes to your weekly report": "Week 6 Day 3 — submit code, screenshots, and brief notes in your weekly report",
+        '<button class="code-btn">🚀 Execute</button>': '<button class="code-btn">✎ Generate</button>',
+        '<button class="code-btn">▶ Try It</button>': '<button class="code-btn">✹ Debug</button>',
+        "1  # Web2: LangChain Memory &amp; Conversation History\n2  # Day 2 | Week 6": "1  # W6D3: LangChain Tools &amp; Agents - Starter Template\n2  # Day 3 | Week 6",
+        "5  # Write your code here...": "5  # Try calculate: 12 * 4 or search: LangChain agents",
+    }
+    for old, new in replacements.items():
+        page = page.replace(old, new)
+    page = page.replace(
+        '<button class="float-bot" type="button" aria-label="Open AI tutor">🤖</button>',
+        '<button class="float-bot" type="button" aria-label="Open AI tutor">🤖</button>'
+        '<nav class="lesson-pager"><a href="/candidate/learn/lesson/674">← Day 2: W6D2 LangChain Memory &amp; Conversation History</a>'
+        '<a href="#" aria-label="Next lesson: Day 4 RAG Pipeline">Day 4: W6D4 RAG Pipeline — LangChain →</a></nav>',
+    )
+    return render_template_string(page)
+
+
+@app.get("/api/lesson/675/run")
+def run_tools_agents_demo():
+    from models.langchain_tools_agents import run_agent_demo
+
+    return jsonify(run_agent_demo())
 
 @app.get("/dataset")
 def dataset_preview():

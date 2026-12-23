@@ -254,6 +254,10 @@ Run `python models/responsible_ai_report.py` to measure operational subgroup sel
 
 Run `python models/langchain_memory_lesson.py` to demonstrate five retained conversation turns, a calculator tool, and a web-search stub. Run `python -m unittest tests.test_langchain_memory_lesson -v` for focused memory and tool tests. The Flask lesson routes are available at `/candidate/learn/lesson/673` and `/candidate/learn/lesson/674`; completion state is stored in the browser.
 
+## Week 6 Day 3: LangChain tools and agents
+
+Open `/candidate/learn/lesson/675` in the Flask app for the tools-and-agents lesson. Run `python models/langchain_tools_agents.py` to execute three offline agent tasks using a calculator and a web-search stub; the lesson playground's Run button calls the same demo at `/api/lesson/675/run`. Run `python -m unittest tests.test_langchain_tools_agents tests.test_langchain_tools_lesson_route -v` for tool and route checks.
+
 ## Week 3 Day 4: Selected model
 
 Run `python models/train_best_model.py` to select the highest-F1 model from `models/results.csv` and refit its implementation on all 731 available labeled days. Logistic Regression is selected with a chronological holdout F1 of **0.931** (accuracy **0.884**); that score is from model selection before refitting, not from the final all-data artifact. The final estimator and fitted preprocessing transformer are saved together as `models/best_model.pkl`. The accompanying [model card](./models/model_card.md) documents data, metrics, intended use, and limitations; the mentor review gate remains for review.
