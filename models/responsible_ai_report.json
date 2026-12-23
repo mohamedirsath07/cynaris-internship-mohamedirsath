@@ -1,0 +1,95 @@
+{
+  "task": "Bike-share high-demand binary classification",
+  "training_rows": 584,
+  "holdout_rows": 147,
+  "holdout_accuracy": 0.8843537414965986,
+  "holdout_f1": 0.9306122448979591,
+  "threshold": 4200.0,
+  "weather_groups": [
+    {
+      "group": "1",
+      "group_size": 86,
+      "selection_rate": 0.9651162790697675,
+      "actual_high_demand_rate": 0.9186046511627907,
+      "disparate_impact_vs_max": 1.0
+    },
+    {
+      "group": "2",
+      "group_size": 58,
+      "selection_rate": 0.6379310344827587,
+      "actual_high_demand_rate": 0.7413793103448276,
+      "disparate_impact_vs_max": 0.6609887827170752
+    },
+    {
+      "group": "3",
+      "group_size": 3,
+      "selection_rate": 0.6666666666666666,
+      "actual_high_demand_rate": 0.3333333333333333,
+      "disparate_impact_vs_max": 0.6907630522088353
+    }
+  ],
+  "workingday_groups": [
+    {
+      "group": "0",
+      "group_size": 47,
+      "selection_rate": 0.7872340425531915,
+      "actual_high_demand_rate": 0.7659574468085106,
+      "disparate_impact_vs_max": 0.9261576971214018
+    },
+    {
+      "group": "1",
+      "group_size": 100,
+      "selection_rate": 0.85,
+      "actual_high_demand_rate": 0.87,
+      "disparate_impact_vs_max": 1.0
+    }
+  ],
+  "local_explanation": {
+    "row_index": 0,
+    "probability": 0.9979980403994874,
+    "top_contributions": [
+      {
+        "feature": "temp",
+        "coefficient_contribution": 2.0648060675094464
+      },
+      {
+        "feature": "atemp",
+        "coefficient_contribution": 1.6947711449699874
+      },
+      {
+        "feature": "temp_humidity_interaction",
+        "coefficient_contribution": -1.1679380580621288
+      },
+      {
+        "feature": "yr_1",
+        "coefficient_contribution": 1.0986627990027193
+      },
+      {
+        "feature": "calendar_year_2012",
+        "coefficient_contribution": 1.0986627990027193
+      },
+      {
+        "feature": "temp_bin_warm",
+        "coefficient_contribution": 1.075623892658327
+      },
+      {
+        "feature": "season_3",
+        "coefficient_contribution": 0.6774367341388555
+      },
+      {
+        "feature": "windspeed",
+        "coefficient_contribution": 0.5026470759670416
+      },
+      {
+        "feature": "holiday_0",
+        "coefficient_contribution": 0.42206368235525005
+      },
+      {
+        "feature": "weekday_2",
+        "coefficient_contribution": 0.3405037951546051
+      }
+    ]
+  },
+  "protected_attributes_available": false,
+  "fairness_disclaimer": "Weather and working-day are operational subgroups, not protected demographic attributes. Disparate-impact ratios are screening signals, not proof of discrimination."
+}

@@ -1,0 +1,37 @@
+model_name,text,actual,predicted
+logistic_regression,This is fantastic value and I am very happy,positive,negative
+logistic_regression,The item arrived as described,neutral,negative
+logistic_regression,The app crashes constantly and is frustrating,negative,neutral
+logistic_regression,Slow response and poor build quality,negative,positive
+logistic_regression,Everything arrived on time and works well,positive,positive
+logistic_regression,I would happily buy this again,positive,positive
+logistic_regression,I am delighted with the quick and helpful response,positive,negative
+logistic_regression,Broken controls and inaccurate instructions ruined it,negative,negative
+logistic_regression,The review reflects both benefits and drawbacks,neutral,neutral
+logistic_regression,There is no strong preference for or against it,neutral,negative
+logistic_regression,Instructions are clear enough to follow,neutral,positive
+logistic_regression,The return process was inconvenient and rude,negative,neutral
+logistic_regression,It is okay but not especially impressive,neutral,negative
+logistic_regression,The support team was rude and unhelpful,negative,positive
+logistic_regression,Very pleased with the quality and comfort,positive,positive
+logistic_regression,Worst purchase I have made this year,negative,positive
+logistic_regression,Customer support answered my question,neutral,positive
+logistic_regression,The app is smooth and easy to use,positive,neutral
+random_forest,This is fantastic value and I am very happy,positive,negative
+random_forest,The item arrived as described,neutral,neutral
+random_forest,The app crashes constantly and is frustrating,negative,neutral
+random_forest,Slow response and poor build quality,negative,positive
+random_forest,Everything arrived on time and works well,positive,negative
+random_forest,I would happily buy this again,positive,positive
+random_forest,I am delighted with the quick and helpful response,positive,positive
+random_forest,Broken controls and inaccurate instructions ruined it,negative,negative
+random_forest,The review reflects both benefits and drawbacks,neutral,neutral
+random_forest,There is no strong preference for or against it,neutral,neutral
+random_forest,Instructions are clear enough to follow,neutral,positive
+random_forest,The return process was inconvenient and rude,negative,neutral
+random_forest,It is okay but not especially impressive,neutral,neutral
+random_forest,The support team was rude and unhelpful,negative,neutral
+random_forest,Very pleased with the quality and comfort,positive,positive
+random_forest,Worst purchase I have made this year,negative,positive
+random_forest,Customer support answered my question,neutral,negative
+random_forest,The app is smooth and easy to use,positive,neutral

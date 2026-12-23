@@ -238,6 +238,22 @@ The comparison shows L1 `C=1.0` reached **0.878 holdout accuracy** and **0.927 F
 
 Run `python models/serialize_model.py` to train and save the selected logistic demand classifier in both joblib and pickle formats. The script also reloads each artifact, compares predictions against the in-memory estimator, and writes a serving smoke-test record. Serialization preserves the estimator, fitted preprocessor, feature names, target threshold, and training metadata together in `models/serialized_model.joblib` and `models/serialized_model.pkl`.
 
+## Week 4 Day 4: FastAPI model serving
+
+Run `python -m uvicorn api.model_api:app --reload` to start the bike-demand prediction API. `GET /health` reports artifact availability and model status, while `POST /predict` accepts one raw daily bike-share record and returns the high-demand label, probability, and training-period threshold. The endpoint reloads `models/best_model.pkl`, applies the saved fitted preprocessor, and rejects missing or invalid request fields. Run `python models/test_model_api.py` for a local request smoke test.
+
+## Week 4 Day 5: Sentiment classifier capstone
+
+Run `python models/train_sentiment_classifier.py` to train TF-IDF + Logistic Regression and TF-IDF + Random Forest sentiment models on `data/sentiment_reviews.csv`. The script performs a stratified 70/30 holdout, prints accuracy and macro F1, saves confusion matrices and predictions, and exports both joblib pipelines. The 60-row educational corpus is intentionally small, so results are not claimed to generalize. Random Forest reached **0.444 accuracy** and **0.424 macro F1**; Logistic Regression reached **0.278 accuracy** and **0.265 macro F1** on the observed split. `POST /sentiment` serves the serialized Logistic sentiment pipeline.
+
+## Week 6: Responsible AI — Bias, Fairness & Transparency
+
+Run `python models/responsible_ai_report.py` to measure operational subgroup selection rates for weather and working-day groups and to inspect coefficient-based contributions for the first holdout row. The report is saved to `models/responsible_ai_report.json`. It explicitly states that protected demographic fields are absent, so demographic or intersectional fairness cannot be established from this dataset. The notebook is `notebooks/week6_responsible_ai_bias_fairness_transparency.ipynb`, and the [model card](./models/model_card.md) includes responsible-AI cautions.
+
+## Week 6 Day 2: LangChain memory and conversation history
+
+Run `python models/langchain_memory_lesson.py` to demonstrate five retained conversation turns, a calculator tool, and a web-search stub. Run `python -m unittest tests.test_langchain_memory_lesson -v` for focused memory and tool tests. The Flask lesson routes are available at `/candidate/learn/lesson/673` and `/candidate/learn/lesson/674`; completion state is stored in the browser.
+
 ## Week 3 Day 4: Selected model
 
 Run `python models/train_best_model.py` to select the highest-F1 model from `models/results.csv` and refit its implementation on all 731 available labeled days. Logistic Regression is selected with a chronological holdout F1 of **0.931** (accuracy **0.884**); that score is from model selection before refitting, not from the final all-data artifact. The final estimator and fitted preprocessing transformer are saved together as `models/best_model.pkl`. The accompanying [model card](./models/model_card.md) documents data, metrics, intended use, and limitations; the mentor review gate remains for review.
