@@ -1,16 +1,27 @@
 import unittest
 
 from langchain_core.messages import AIMessage
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import PromptTemplate
 from langchain_core.runnables import RunnableLambda
+from langchain_ollama import ChatOllama
 
 from models.langchain_chain_lesson import (
     MEMORY_TURNS,
+    build_chain,
     run_chain,
     run_memory_demo,
 )
 
 
 class LangChainChainLessonTest(unittest.TestCase):
+    def test_default_chain_uses_prompt_ollama_and_string_parser(self):
+        chain = build_chain()
+
+        self.assertIsInstance(chain.steps[0], PromptTemplate)
+        self.assertIsInstance(chain.steps[1], ChatOllama)
+        self.assertIsInstance(chain.steps[2], StrOutputParser)
+
     def test_chain_formats_prompt_and_parses_model_output(self):
         chain_prompts = []
 
