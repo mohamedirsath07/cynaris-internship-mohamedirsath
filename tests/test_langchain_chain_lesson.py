@@ -7,9 +7,11 @@ from langchain_core.runnables import RunnableLambda
 from langchain_ollama import ChatOllama
 
 from models.langchain_chain_lesson import (
+    CHAIN_TOPICS,
     MEMORY_TURNS,
     build_chain,
     run_chain,
+    run_chain_demo,
     run_memory_demo,
 )
 
@@ -36,6 +38,20 @@ class LangChainChainLessonTest(unittest.TestCase):
 
         self.assertEqual(result, "A prompt provides instructions.")
         self.assertIn("what a prompt does", chain_prompts[0])
+
+    def test_chain_demo_runs_all_five_inputs(self):
+        chain_prompts = []
+
+        def fake_llm(prompt):
+            chain_prompts.append(prompt.to_string())
+            return AIMessage(content=f"Response {len(chain_prompts)}.")
+
+        responses = run_chain_demo(RunnableLambda(fake_llm))
+
+        self.assertEqual(len(responses), 5)
+        self.assertEqual(len(chain_prompts), 5)
+        for topic, prompt in zip(CHAIN_TOPICS, chain_prompts):
+            self.assertIn(topic, prompt)
 
     def test_memory_chain_retains_context_across_five_turns(self):
         model_prompts = []

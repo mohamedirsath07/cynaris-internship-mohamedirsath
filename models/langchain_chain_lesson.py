@@ -13,6 +13,13 @@ from models.langchain_tools_agents import run_agent_demo
 CHAIN_PROMPT = PromptTemplate.from_template(
     "You are a concise learning assistant. Explain {topic} in two clear sentences."
 )
+CHAIN_TOPICS = (
+    "what a prompt does",
+    "how LangChain chains connect components",
+    "why output parsers are useful",
+    "how Ollama serves a local language model",
+    "how conversation memory differs from a prompt",
+)
 MEMORY_PROMPT = PromptTemplate.from_template(
     "Use the conversation history when it helps answer the user.\n"
     "Conversation history:\n{history}\n"
@@ -50,6 +57,11 @@ def run_chain(topic: str, llm: Runnable[Any, Any] | None = None) -> str:
     return build_chain(llm).invoke({"topic": topic})
 
 
+def run_chain_demo(llm: Runnable[Any, Any] | None = None) -> list[str]:
+    chain = build_chain(llm)
+    return [chain.invoke({"topic": topic}) for topic in CHAIN_TOPICS]
+
+
 def run_memory_demo(
     llm: Runnable[Any, Any] | None = None,
 ) -> tuple[ConversationBufferMemory, list[str]]:
@@ -71,8 +83,9 @@ def run_memory_demo(
 
 
 def main() -> None:
-    print("Chain output:")
-    print(run_chain("the difference between a prompt and a chain"))
+    print("Five chain inputs:")
+    for topic, response in zip(CHAIN_TOPICS, run_chain_demo()):
+        print(f"{topic}: {response}")
 
     memory, responses = run_memory_demo()
     print(f"\nConversation turns retained: {len(responses)}")
