@@ -12,3 +12,6 @@ ipykernel>=6.29
 scikit-learn>=1.6
 imbalanced-learn>=0.14
 joblib>=1.4
+langchain>=1.0
+langchain-classic>=1.0
+langchain-ollama>=1.0

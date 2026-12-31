@@ -250,9 +250,17 @@ Run `python models/train_sentiment_classifier.py` to train TF-IDF + Logistic Reg
 
 Run `python models/responsible_ai_report.py` to measure operational subgroup selection rates for weather and working-day groups and to inspect coefficient-based contributions for the first holdout row. The report is saved to `models/responsible_ai_report.json`. It explicitly states that protected demographic fields are absent, so demographic or intersectional fairness cannot be established from this dataset. The notebook is `notebooks/week6_responsible_ai_bias_fairness_transparency.ipynb`, and the [model card](./models/model_card.md) includes responsible-AI cautions.
 
+## Week 6 Day 1: LangChain chains, prompts, and memory
+
+Install the requirements, install Ollama, then run `ollama pull llama3.2`. Run `python -m models.langchain_chain_lesson` to test five inputs through a `PromptTemplate → ChatOllama → StrOutputParser` chain, retain five conversation turns with `ConversationBufferMemory`, and execute three calculator/search-stub agent tasks. Set `OLLAMA_MODEL` to use another locally available Ollama model. The chain and memory tests use a deterministic fake model, so they do not require a running Ollama server: `python -m unittest discover -s tests -p "test_langchain*.py" -v`.
+
 ## Week 6 Day 2: LangChain memory and conversation history
 
 Run `python models/langchain_memory_lesson.py` to demonstrate five retained conversation turns, a calculator tool, and a web-search stub. Run `python -m unittest tests.test_langchain_memory_lesson -v` for focused memory and tool tests. The Flask lesson routes are available at `/candidate/learn/lesson/673` and `/candidate/learn/lesson/674`; completion state is stored in the browser.
+
+## Week 6 Day 3: LangChain tools and agents
+
+Open `/candidate/learn/lesson/675` in the Flask app for the tools-and-agents lesson. `models/langchain_tools_agents.py` builds a LangChain agent with calculator and web-search-stub tools. Run `python -m models.langchain_tools_agents` for three offline tool-call examples, or add `--ollama` to use the local model for tool selection. The lesson playground's Run button calls the offline demo at `/api/lesson/675/run`. Run `python -m unittest discover -s tests -p "test_langchain_tools*.py" -v` for agent and route checks.
 
 ## Week 3 Day 4: Selected model
 
