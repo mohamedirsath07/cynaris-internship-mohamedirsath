@@ -12,6 +12,11 @@ class LangChainToolsAgentsTest(unittest.TestCase):
             {"calculator", "web_search_stub"},
         )
         self.assertEqual(results[0]["result"], "48")
+        self.assertEqual(
+            results[1]["result"],
+            "Search stub for: LangChain ReAct agents",
+        )
+        self.assertEqual(results[2]["result"], "8.0")
 
     def test_invalid_agent_task_is_rejected(self):
         with self.assertRaises(ValueError):
