@@ -252,7 +252,7 @@ Run `python models/responsible_ai_report.py` to measure operational subgroup sel
 
 ## Week 6 Day 1: LangChain chains, prompts, and memory
 
-Install the requirements, install Ollama, then run `ollama pull llama3.2`. Run `python models/langchain_chain_lesson.py` to exercise a `PromptTemplate → ChatOllama → StrOutputParser` chain, retain five conversation turns with `ConversationBufferMemory`, and execute the calculator/search-stub agent tasks. Set `OLLAMA_MODEL` to use another locally available Ollama model. The chain and memory tests use a deterministic fake model, so they do not require a running Ollama server: `python -m unittest discover -s tests -p "test_langchain*.py" -v`.
+Install the requirements, install Ollama, then run `ollama pull llama3.2`. Run `python models/langchain_chain_lesson.py` to test five inputs through a `PromptTemplate → ChatOllama → StrOutputParser` chain, retain five conversation turns with `ConversationBufferMemory`, and execute three calculator/search-stub agent tasks. Set `OLLAMA_MODEL` to use another locally available Ollama model. The chain and memory tests use a deterministic fake model, so they do not require a running Ollama server: `python -m unittest discover -s tests -p "test_langchain*.py" -v`.
 
 ## Week 6 Day 2: LangChain memory and conversation history
 
