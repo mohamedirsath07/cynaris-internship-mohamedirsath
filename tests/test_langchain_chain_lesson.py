@@ -1,0 +1,54 @@
+import unittest
+
+from langchain_core.messages import AIMessage
+from langchain_core.runnables import RunnableLambda
+
+from models.langchain_chain_lesson import (
+    MEMORY_TURNS,
+    run_chain,
+    run_memory_demo,
+)
+
+
+class LangChainChainLessonTest(unittest.TestCase):
+    def test_chain_formats_prompt_and_parses_model_output(self):
+        chain_prompts = []
+
+        def fake_llm(prompt):
+            chain_prompts.append(prompt.to_string())
+            return AIMessage(content="A prompt provides instructions.")
+
+        result = run_chain(
+            "what a prompt does",
+            RunnableLambda(fake_llm),
+        )
+
+        self.assertEqual(result, "A prompt provides instructions.")
+        self.assertIn("what a prompt does", chain_prompts[0])
+
+    def test_memory_chain_retains_context_across_five_turns(self):
+        model_prompts = []
+
+        def fake_llm(prompt):
+            model_prompts.append(prompt.to_string())
+            return AIMessage(content=f"Reply {len(model_prompts)}.")
+
+        memory, responses = run_memory_demo(RunnableLambda(fake_llm))
+
+        self.assertEqual(len(responses), 5)
+        self.assertEqual(len(memory.chat_memory.messages), 10)
+        self.assertIn("Human: My name is Alex.", model_prompts[1])
+        self.assertIn("AI: Reply 1.", model_prompts[1])
+        self.assertIn("Human: My name is Alex.", model_prompts[-1])
+        self.assertIn("Human: What is my name?", model_prompts[-1])
+        self.assertIn("AI: Reply 4.", model_prompts[-1])
+        self.assertIn(MEMORY_TURNS[0], memory.buffer)
+        self.assertIn(MEMORY_TURNS[-1], memory.buffer)
+
+    def test_chain_rejects_empty_topic(self):
+        with self.assertRaises(ValueError):
+            run_chain("   ", RunnableLambda(lambda prompt: AIMessage(content="unused")))
+
+
+if __name__ == "__main__":
+    unittest.main()
